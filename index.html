@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KICK | More than a bar</title>
+<meta name="description" content="KICK, שירותי בר לאירועים ולפסטיבלים הגדולים בישראל.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@300;400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Heebo',sans-serif;background:#000;color:#fff}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.en{font-family:'Anton',sans-serif;letter-spacing:.02em;direction:ltr;unicode-bidi:isolate}
+.ph{overflow:hidden}.ph img,.ph video{width:100%;height:100%;object-fit:cover}
+/* switcher */
+#sw{position:fixed;z-index:90;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(20,20,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16)}
+#sw button{font:500 13px 'Heebo';color:#fff;background:none;border:0;border-radius:99px;padding:8px 16px;cursor:pointer;white-space:nowrap}
+#sw button.on{background:#fff;color:#000}
+.cx{display:none;overflow-x:clip;max-width:100vw}.cx.on{display:block}
+
+/* ============ R · RAVE ============ */
+.R{--a:#D7FF3F;background:#050505;color:#fff}
+.R .top{position:fixed;z-index:80;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,3vw,40px);mix-blend-mode:difference;pointer-events:none}
+.R .top img{height:26px;filter:brightness(0) invert(1)}
+.R .top a{pointer-events:auto;font:500 14px 'Heebo';letter-spacing:.04em;direction:ltr}
+.R .s1{height:320vh;position:relative}
+.R .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.R .s1 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.R .mask{position:absolute;inset:0;background:#000;mix-blend-mode:multiply;display:grid;place-items:center;will-change:opacity}
+.R .mask img{width:min(86vw,1300px);filter:brightness(0) invert(1);will-change:transform;transform-origin:44% 50%}
+.R .s1 .cap{position:absolute;inset:auto 0 0 0;padding:0 clamp(16px,3vw,40px) clamp(22px,4vh,44px);display:flex;justify-content:space-between;align-items:end;gap:20px}
+.R .s1 .cap h1{font:900 clamp(22px,3.4vw,52px)/1.05 'Heebo';letter-spacing:-.02em;max-width:14em}
+.R .s1 .cap h1 em{font-style:normal;color:var(--a)}
+.R .s1 .cap span{font:400 12px 'Share Tech Mono';letter-spacing:.2em;color:var(--a);white-space:nowrap;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.R .s2{height:260vh}
+.R .s2 .pin{display:grid;align-items:center;padding:0 clamp(18px,6vw,110px)}
+.R .say{font:900 clamp(34px,6.6vw,118px)/1.02 'Heebo';letter-spacing:-.035em}
+.R .say i{font-style:normal;color:#2A2A2A;transition:color .25s}
+.R .say i.on{color:#fff}.R .say i.on.n{color:var(--a)}
+.R .s3{height:420vh}
+.R .trk{display:flex;height:100%;direction:ltr;will-change:transform}
+.R .pan{flex:0 0 100vw;height:100%;position:relative}
+.R .pan .ph{position:absolute;inset:0}
+.R .pan .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.05) 60%)}
+.R .pan .t{position:absolute;inset:auto 0 0 0;padding:clamp(18px,4vw,56px);direction:rtl}
+.R .pan b{display:block;font:400 clamp(110px,26vw,430px)/.82 'Anton';color:var(--a);direction:ltr;text-align:right;letter-spacing:-.01em}
+.R .pan h3{font:900 clamp(26px,3.6vw,56px)/1.05 'Heebo';letter-spacing:-.02em;margin-top:12px}
+.R .pan p{font:300 clamp(15px,1.4vw,20px)/1.5 'Heebo';color:#D8D8D8;max-width:26em;margin-top:8px}
+.R .pan small{position:absolute;top:84px;right:clamp(18px,4vw,56px);font:400 12px 'Share Tech Mono';letter-spacing:.2em;color:#fff}
+.R .lgs{padding:clamp(80px,14vh,160px) 0;overflow:hidden}
+.R .lgh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 clamp(18px,4vw,56px);margin-bottom:22px}
+.R .lgh h2{font:900 clamp(30px,5vw,80px)/1 'Heebo';letter-spacing:-.03em}
+.R .lgh span{font:400 12px 'Share Tech Mono';letter-spacing:.2em;color:var(--a)}
+.R .mq{direction:ltr;overflow:hidden;border-block:1px solid #222;padding:clamp(18px,3vw,36px) 0}
+.R .mq div{display:flex;width:max-content;gap:clamp(40px,6vw,96px);animation:mq 40s linear infinite;align-items:center;padding-inline-end:clamp(40px,6vw,96px)}
+.R .mq.rev div{animation-direction:reverse}
+.R .mq img{height:clamp(44px,6vw,84px);width:auto;max-width:none;filter:brightness(0) invert(1)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.R .lgs .gap{height:clamp(56px,9vh,110px)}
+.R .cs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.R .cs .ph{position:absolute;inset:0}
+.R .cs .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.86),rgba(0,0,0,.1) 65%)}
+.R .cs .in{position:absolute;inset:auto 0 0 0;padding:clamp(18px,4vw,56px)}
+.R .cs small{font:400 12px 'Share Tech Mono';letter-spacing:.2em;color:var(--a)}
+.R .cs h2{font:400 clamp(64px,15vw,260px)/.86 'Anton';letter-spacing:0;direction:ltr;text-align:right;margin:8px 0 18px}
+.R .cs ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.R .cs li{border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:8px 16px;font:500 clamp(14px,1.3vw,18px) 'Heebo';backdrop-filter:blur(6px)}
+.R .cs li b{color:var(--a);font-weight:900}
+.R .end{position:relative;background:var(--a);color:#000;padding:clamp(70px,12vh,140px) clamp(18px,4vw,56px);text-align:center;overflow:hidden}
+.R .end p{font:900 clamp(22px,3vw,44px)/1.1 'Heebo';letter-spacing:-.02em}
+.R .end a.tel{display:block;font:400 clamp(60px,15.5vw,280px)/.9 'Anton';direction:ltr;margin:14px 0}
+.R .end a.ig{font:400 14px 'Share Tech Mono';letter-spacing:.14em;direction:ltr;border-bottom:1px solid}
+@media(max-width:800px){.R .s1 .cap{flex-direction:column;align-items:flex-start}.R .mask img{width:94vw}}
+
+/* ============ F · FLASH ============ */
+.F{--a:#FF3B00;--bg:#F3F0E8;background:var(--bg);color:#0B0B0B}
+.F .top{position:fixed;z-index:80;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,3vw,40px);pointer-events:none}
+.F .top img{height:26px;filter:brightness(0)}
+.F .top a{pointer-events:auto;font:700 14px 'Heebo';direction:ltr;background:#0B0B0B;color:var(--bg);padding:8px 14px;border-radius:99px}
+.F .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.F .hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:#000}
+.F .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.F .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.05),rgba(0,0,0,.5))}
+.F .glass{position:absolute;inset:0;display:grid;place-items:center;z-index:2;perspective:900px}
+.F .glass img{width:min(88vw,900px);filter:drop-shadow(0 30px 50px rgba(0,0,0,.45)) brightness(1.15);will-change:transform;animation:flo 6s ease-in-out infinite}
+@keyframes flo{50%{translate:0 -12px}}
+.F .hero .cap{position:absolute;z-index:3;inset:auto 0 0 0;display:flex;justify-content:space-between;padding:0 clamp(16px,3vw,40px) 22px;font:400 12px 'Share Tech Mono';letter-spacing:.2em;direction:ltr;color:#fff}
+.F .top{mix-blend-mode:difference}.F .top img{filter:brightness(0) invert(1)}.F .top a{background:#fff;color:#000}
+/* services */
+.F .types{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0 clamp(18px,4vw,56px) clamp(26px,4vw,50px)}
+.F .types li{border:1.5px solid #0B0B0B;border-radius:99px;padding:9px 20px;font:500 clamp(15px,1.4vw,20px) 'Heebo';transition:background .2s,color .2s}
+.F .types li:hover{background:var(--a);border-color:var(--a);color:#fff}
+.F .svc{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #0B0B0B}
+.F .svc article{position:relative;padding:clamp(18px,2.4vw,34px);border-bottom:2px solid #0B0B0B;border-inline-end:2px solid #0B0B0B;overflow:hidden;min-height:clamp(300px,34vw,520px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+.F .svc article:nth-child(3n){border-inline-end:0}
+.F .svc .ph{position:absolute;inset:0;z-index:0}
+.F .svc .ph img{transition:transform 1s cubic-bezier(.2,.8,.2,1),filter .5s;filter:grayscale(1) contrast(1.05)}
+.F .svc .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,.1) 70%)}
+.F .svc article:hover .ph img,.F .svc article.in .ph img{transform:scale(1.07);filter:none}
+.F .svc b{position:absolute;top:clamp(14px,2vw,26px);right:clamp(18px,2.4vw,34px);font:400 clamp(40px,4.6vw,76px)/1 'Anton';color:var(--a);z-index:1}
+.F .svc h3{position:relative;z-index:1;font:900 clamp(26px,3vw,48px)/1 'Heebo';letter-spacing:-.03em}
+.F .svc p{position:relative;z-index:1;font:400 clamp(15px,1.25vw,18px)/1.45 'Heebo';margin-top:8px;max-width:22em;color:#EDEDED}
+/* kick effect gallery */
+.F .fx{height:520vh;background:#03040B;color:#fff;position:relative}
+.F .fx .pin{background:radial-gradient(ellipse 70% 55% at 50% 50%,#2B0E52 0%,#0B0A2A 38%,#03040B 78%)}
+.F .fx .stars{position:absolute;inset:0;width:100%;height:100%}
+.F .fx .hz{position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,transparent,#5CE1FF 30%,#fff 50%,#FF3B00 70%,transparent);box-shadow:0 0 40px 6px rgba(92,225,255,.45),0 0 120px 30px rgba(255,59,0,.25);opacity:.8}
+.F .fx .sp{position:absolute;inset:0;perspective:800px;transform-style:preserve-3d}
+.F .fx .grid{position:absolute;left:-60%;width:220%;height:50%;opacity:.45;background-image:linear-gradient(rgba(92,225,255,.95) 3px,transparent 3px),linear-gradient(90deg,rgba(160,110,255,.9) 3px,transparent 3px);background-size:140px 140px;will-change:background-position}
+.F .fx .g1{bottom:0;transform:perspective(380px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(0deg,#000 5%,transparent 95%);mask-image:linear-gradient(0deg,#000 5%,transparent 95%)}
+.F .fx .g2{top:0;transform:perspective(380px) rotateX(-64deg);transform-origin:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 5%,transparent 95%);mask-image:linear-gradient(180deg,#000 5%,transparent 95%);opacity:.55}
+.F .fx .scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);mix-blend-mode:screen;z-index:4}
+.F .fx .ttl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+.F .fx .ttl h2{position:relative;font:400 clamp(60px,13vw,240px)/.86 'Anton';letter-spacing:.01em;color:#fff;will-change:transform}
+.F .fx .ttl small{display:block;font:400 clamp(13px,1.3vw,18px) 'Share Tech Mono';letter-spacing:.6em;color:var(--a);margin-bottom:18px}
+.F .fx .card{position:absolute;left:50%;top:50%;width:min(36vw,480px);will-change:transform,opacity;border:1px solid rgba(255,255,255,.7);background:#000;padding:0;box-shadow:0 0 60px rgba(92,225,255,.35)}
+.F .fx .card.pt{width:min(23vw,310px)}
+.F .fx .card img{width:100%;height:auto;aspect-ratio:auto;display:block}
+.F .fx .card i{display:none}
+@keyframes sheen{from{background-position:0 0,120% 0}to{background-position:0 0,-120% 0}}
+.F .fx .card s{position:absolute;inset:auto auto -22px 0;text-decoration:none;font:400 11px 'Share Tech Mono';letter-spacing:.2em;color:rgba(255,255,255,.7);direction:ltr;display:block;white-space:nowrap}
+.F .fx .hud{position:absolute;inset:auto 0 0 0;display:flex;align-items:center;gap:18px;padding:0 clamp(16px,3vw,40px) 22px;direction:ltr;z-index:5}
+.F .fx .cnt{font:400 13px 'Share Tech Mono';letter-spacing:.2em;color:#fff;white-space:nowrap}
+.F .fx .hud i{flex:1;height:1px;background:rgba(255,255,255,.25);position:relative}
+.F .fx .hud u{position:absolute;inset:-1px auto -1px 0;width:0;background:var(--a);box-shadow:0 0 12px var(--a)}
+.F .fx .gbtn{direction:rtl;font:700 15px 'Heebo';background:var(--a);color:#fff;border-radius:99px;padding:12px 22px;white-space:nowrap;box-shadow:0 0 30px rgba(255,59,0,.6);transition:transform .2s}
+.F .fx .gbtn:hover{transform:scale(1.06)}
+.F .tape{background:var(--a);color:#0B0B0B;overflow:hidden;direction:ltr;padding:14px 0;transform:rotate(-1.4deg) scale(1.04);margin:40px 0}
+.F .tape div{display:flex;width:max-content;animation:mq 26s linear infinite}
+.F .tape span{font:400 clamp(26px,3.6vw,54px) 'Anton';padding-inline:26px;white-space:nowrap}
+.F .tape span:nth-child(even){color:#FFF4E0}
+.F .num{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #0B0B0B}
+.F .num div{padding:clamp(22px,4vw,60px) clamp(18px,4vw,56px);border-bottom:2px solid #0B0B0B;position:relative;overflow:hidden;min-height:44vh;display:flex;flex-direction:column;justify-content:space-between}
+.F .num div:nth-child(odd){border-inline-end:2px solid #0B0B0B}
+.F .num b{display:block;font:400 clamp(96px,17vw,330px)/.84 'Anton';direction:ltr;text-align:right;position:relative;z-index:2;transition:color .3s}
+.F .num h3{font:900 clamp(22px,2.6vw,40px)/1.05 'Heebo';letter-spacing:-.02em;position:relative;z-index:2}
+.F .num p{font:400 clamp(15px,1.3vw,19px)/1.5 'Heebo';max-width:24em;margin-top:6px;position:relative;z-index:2}
+.F .num img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .35s,transform .8s}
+.F .num div::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .35s;z-index:1}
+.F .num div.hot{color:#fff}.F .num div.hot img{opacity:1;transform:none}.F .num div.hot::after{opacity:1}.F .num div.hot b{color:var(--a)}
+.F .sech{padding:clamp(70px,12vh,140px) clamp(18px,4vw,56px) 26px;display:flex;justify-content:space-between;align-items:end;gap:20px}
+.F .sech h2{font:900 clamp(44px,9vw,170px)/.9 'Heebo';letter-spacing:-.05em}
+.F .sech span{font:400 12px 'Share Tech Mono';letter-spacing:.16em;direction:ltr}
+.F .sech.proj h2{font-size:clamp(40px,7.4vw,140px);max-width:9em}.F .sech.proj span{font:500 clamp(16px,1.5vw,22px)/1.45 'Heebo';letter-spacing:0;direction:rtl;text-align:right;white-space:nowrap}
+.F .cases{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);padding:20px clamp(18px,4vw,56px) 0}
+.F .pol{background:#fff;padding:14px 14px 22px;box-shadow:0 30px 60px -24px rgba(0,0,0,.4);transform:rotate(-2deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.F .pol:nth-child(2){transform:rotate(2.2deg);margin-top:8vw}
+.F .pol:hover,.F .pol.in{transform:none}
+.F .pol .ph{aspect-ratio:4/3}
+.F .pol h3{font:400 clamp(44px,6.4vw,110px)/.9 'Anton';direction:ltr;text-align:right;margin:16px 0 4px}
+.F .pol small{font:400 12px 'Share Tech Mono';letter-spacing:.14em;color:var(--a);direction:ltr;display:block;text-align:right}
+.F .pol ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.F .pol li{background:#0B0B0B;color:#fff;border-radius:99px;padding:7px 14px;font:500 15px 'Heebo'}
+.F .pol li b{color:#FFB000;font-weight:900}
+.F .walls{margin-top:clamp(80px,13vh,150px);border-top:1px solid #0B0B0B;display:grid;grid-template-columns:1fr 1fr}
+.F .wall{padding:clamp(34px,5vw,80px) clamp(18px,4vw,56px)}
+.F .wall{background:#FFFDF8}.F .wall.k{background:var(--a);color:#0B0B0B}
+.F .wall h2{font:900 clamp(34px,5vw,84px)/.95 'Heebo';letter-spacing:-.04em}
+.F .wall>span{display:block;font:400 12px 'Share Tech Mono';letter-spacing:.16em;direction:ltr;text-align:right;margin:10px 0 30px;color:var(--a)}.F .wall.k>span{color:#0B0B0B}
+.F .lg{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.F .wall.k .lg{grid-template-columns:repeat(4,1fr)}
+.F .lg i{aspect-ratio:3/2;position:relative;display:block;border:1px solid rgba(0,0,0,.12);margin:-.5px;transition:background .25s}
+.F .wall.k .lg i{border-color:rgba(0,0,0,.22)}
+.F .lg img{position:absolute;inset:20% 16%;width:68%;height:60%;max-width:none;object-fit:contain;filter:brightness(0)}
+
+.F .lg i:hover{background:var(--a)}.F .wall.k .lg i:hover{background:#FFFDF8}
+.F .end{padding:clamp(80px,14vh,170px) clamp(18px,4vw,56px);text-align:center}
+.F .end p{font:900 clamp(24px,3.4vw,50px)/1.1 'Heebo';letter-spacing:-.03em}
+.F .end a.tel{display:inline-block;font:400 clamp(58px,15vw,270px)/.9 'Anton';direction:ltr;margin:14px 0;color:var(--a);transition:transform .3s}
+.F .end a.tel:hover{transform:rotate(-2deg) scale(1.03)}
+.F .end a.ig{display:inline-block;font:400 14px 'Share Tech Mono';letter-spacing:.14em;direction:ltr;border-bottom:1px solid}
+/* project photos */
+.F .sech.proj em{display:block;font:400 clamp(30px,3.4vw,54px)/1 'Anton';font-style:normal;color:var(--a);margin-bottom:10px;text-align:right}
+/* gallery page */
+.gal{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse 80% 50% at 50% 0,#22104A 0%,#080818 45%,#03040B 80%) #03040B;color:#fff;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:scale(1.03);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.gal.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
+body.lock{overflow:hidden}
+.gal header{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px clamp(16px,3vw,40px);background:rgba(3,4,11,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.12)}
+.gal header img{height:24px;filter:brightness(0) invert(1)}
+.gal .bk{justify-self:start;font:500 14px 'Heebo';color:#fff;background:none;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:8px 16px;cursor:pointer;transition:background .2s,color .2s}
+.gal .bk:hover{background:#fff;color:#000}
+.gal .gc{justify-self:end;font:400 13px 'Share Tech Mono';letter-spacing:.2em;color:rgba(255,255,255,.7)}
+.gal .gh{text-align:center;padding:clamp(40px,8vh,90px) 16px clamp(20px,3vh,34px)}
+.gal .gh p{font:400 clamp(12px,1.2vw,16px) 'Share Tech Mono';letter-spacing:.6em;color:#FF3B00;margin-bottom:12px}
+.gal .gh h1{font:400 clamp(46px,9vw,150px)/.9 'Anton';letter-spacing:.01em}
+.gal .gf{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:0 16px clamp(24px,4vh,44px)}
+.gal .gf button{font:500 15px 'Heebo';color:#fff;background:none;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 18px;cursor:pointer;transition:background .2s,border-color .2s}
+.gal .gf button.on{background:#FF3B00;border-color:#FF3B00}
+.gal .gg{columns:4;column-gap:clamp(8px,1vw,14px);padding:0 clamp(12px,3vw,40px) 80px}
+.gal .gg figure{break-inside:avoid;margin:0 0 clamp(8px,1vw,14px);position:relative;overflow:hidden;cursor:zoom-in;background:#0c0c18;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.gal .gg figure.in{opacity:1;transform:none}
+.gal .gg figure.hide{display:none}
+.gal .gg img{width:100%;height:auto;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.gal .gg figure:hover{box-shadow:0 0 0 1px #fff,0 0 50px rgba(92,225,255,.4)}
+.gal .gg figure:hover img{transform:scale(1.05)}
+.gal .gg figcaption{position:absolute;left:10px;bottom:8px;font:400 10px 'Share Tech Mono';letter-spacing:.2em;color:#fff;opacity:0;transition:opacity .3s;direction:ltr;text-shadow:0 1px 6px #000}
+.gal .gg figure:hover figcaption{opacity:1}
+.gal .lb{position:fixed;inset:0;z-index:20;background:rgba(2,2,8,.94);display:none;place-items:center}
+.gal .lb.on{display:grid}
+.gal .lb img{max-width:92vw;max-height:86vh;max-height:86svh;object-fit:contain;box-shadow:0 0 80px rgba(92,225,255,.25)}
+.gal .lb button{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:50%;width:48px;height:48px;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.gal .lb button:hover{background:#FF3B00;border-color:#FF3B00}
+.gal .lb .x{top:16px;right:16px;font-size:18px}.gal .lb .pv{left:16px;top:50%;margin-top:-24px}.gal .lb .nx{right:16px;top:50%;margin-top:-24px}
+.gal .lb .n{position:absolute;bottom:16px;left:0;right:0;text-align:center;font:400 12px 'Share Tech Mono';letter-spacing:.2em;color:rgba(255,255,255,.7)}
+@media(max-width:1100px){.gal .gg{columns:3}}
+@media(max-width:700px){.gal .gg{columns:2}.gal .lb .pv,.gal .lb .nx{top:auto;bottom:16px;margin:0}.gal .bk{font-size:13px;padding:7px 12px}}
+/* footer */
+.F .ft{position:relative;background:#05060C;color:#fff;overflow:hidden;padding:clamp(54px,9vh,100px) clamp(18px,4vw,56px) 26px}
+.F .ft video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.F .ft::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,6,12,.8),rgba(5,6,12,.45) 50%,rgba(5,6,12,.92))}
+.F .ft .in{position:relative;z-index:2;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:14px clamp(24px,5vw,80px);align-items:center}
+.F .ft .k{grid-column:1/-1;font:400 12px 'Share Tech Mono';letter-spacing:.45em;color:var(--a);text-align:right}
+.F .ft h2{font:900 clamp(34px,5vw,84px)/.98 'Heebo';letter-spacing:-.045em}
+.F .ft h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px #fff}
+.F .ft .ring{position:relative;width:clamp(112px,10.5vw,150px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--a);box-shadow:0 0 44px rgba(255,59,0,.5);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.F .ft .ring:hover{transform:scale(1.08)}
+.F .ft .ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;direction:ltr;animation:spin 14s linear infinite}
+.F .ft .ring text{font-family:'Heebo',sans-serif;font-weight:700;font-size:15px;fill:#fff;letter-spacing:1.2px}
+.F .ft .ring b{font:400 clamp(30px,3vw,42px)/1 'Anton';color:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.F .ft .row{grid-column:1/-1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;border-top:1px solid rgba(255,255,255,.28);padding-top:20px;margin-top:clamp(22px,4vh,44px);direction:ltr}
+.F .ft .tel{font:400 clamp(24px,2.6vw,40px)/1 'Anton';letter-spacing:.02em;transition:color .2s;justify-self:start}
+.F .ft .row img{height:26px;filter:brightness(0) invert(1)}
+.F .ft .ig{font:400 clamp(13px,1.1vw,16px) 'Share Tech Mono';letter-spacing:.08em;transition:color .2s;justify-self:end}
+.F .ft .tel:hover,.F .ft .ig:hover{color:var(--a)}
+.F .ft .cr{position:relative;z-index:2;text-align:center;font:400 10px 'Share Tech Mono';letter-spacing:.3em;color:rgba(255,255,255,.55);margin-top:26px}
+@media(max-width:800px){.F .ft .in{grid-template-columns:1fr auto;align-items:end}.F .ft .ring{width:92px}.F .ft .ring b{font-size:26px}.F .ft .row{grid-template-columns:1fr;justify-items:center;gap:12px}.F .ft .tel,.F .ft .ig{justify-self:center}}
+@media(max-width:800px){.F .sech.proj span{white-space:normal}}
+@media(max-width:800px){
+.F .fx .card{width:64vw}.F .fx .card.pt{width:46vw}.F .svc{grid-template-columns:1fr}.F .svc article{border-inline-end:0;min-height:70vw}.F .fx .ttl h2{font-size:21vw}.F .fx .hud{gap:10px}.F .fx .gbtn{font-size:13px;padding:10px 16px}
+.F .num{grid-template-columns:1fr}.F .num div{min-height:0;gap:18px}.F .num div:nth-child(odd){border-inline-end:0}
+.F .cases,.F .walls{grid-template-columns:1fr}.F .pol:nth-child(2){margin-top:0}
+.F .wall.k .lg{grid-template-columns:repeat(4,1fr)}.F .sech{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.R .mq div,.F .tape div,.R .s1 .cap span{animation:none}}
+#sw{display:none}
+</style>
+</head>
+<body>
+<div id="sw"><button data-c="rave">1 · רייב</button><button data-c="flash">2 · פלאש</button></div>
+
+<!-- ================= RAVE ================= -->
+<div class="cx R" id="rave">
+<div class="top"><img src="img/logo-cream.svg" alt="KICK"><a href="tel:+972522752009">052-275-2009</a></div>
+
+<section class="s1" data-s="zoom"><div class="pin">
+<video src="vid/aerial.mp4" poster="img/aerial-poster.jpg" muted loop playsinline autoplay></video>
+<div class="mask"><img src="img/logo-cream.svg" alt="KICK"></div>
+<div class="cap"><h1>חברת שירותי הבר <em>הגדולה והמובילה</em> בישראל.</h1><span>SCROLL ↓</span></div>
+</div></section>
+
+<section class="s2" data-s="say"><div class="pin"><p class="say">אנחנו מקימים ומפעילים את הברים הגדולים בישראל. 10,000 אורחים באירוע אחד. 150 מטר של בר. 120 אנשי צוות במשמרת. 48 שעות ברצף. בלי תור.</p></div></section>
+
+<section class="s3" data-s="hz"><div class="pin"><div class="trk">
+<div class="pan"><div class="ph"><img src="img/inc-lasers.jpg" alt=""></div><small>01 / SCALE</small><div class="t"><b>10K</b><h3>אורחים באירוע אחד</h3><p>בר שעומד בקצב של עשרת אלפים אנשים, בלי תורים ובלי פשרות.</p></div></div>
+<div class="pan"><div class="ph"><img src="img/inc-sunset.jpg" alt=""></div><small>02 / BUILD</small><div class="t"><b>150M</b><h3>מטר של תשתית בר</h3><p>מתכננים, בונים ומפעילים בשטח פתוח, מהמקררים ועד הקופות.</p></div></div>
+<div class="pan"><div class="ph"><img src="img/n-pos.jpg" alt=""></div><small>03 / CREW</small><div class="t"><b>120</b><h3>אנשי צוות במשמרת</h3><p>ברמנים, ברבקים ומנהלים שעובדים כמו יחידה אחת.</p></div></div>
+<div class="pan"><div class="ph"><img src="img/inc-night.jpg" alt=""></div><small>04 / STAMINA</small><div class="t"><b>48H</b><h3>שעות שירות רצופות</h3><p>משקיעה ועד זריחה ושוב, באותה רמה.</p></div></div>
+</div></div></section>
+
+<section class="lgs">
+<div class="lgh"><h2>הפקות שעובדות איתנו קבוע</h2><span>PRODUCTIONS</span></div>
+<div class="mq" data-l="prod"><div></div></div>
+<div class="gap"></div>
+<div class="lgh"><h2>מותגי אלכוהול שעובדים איתנו קבוע</h2><span>BRANDS</span></div>
+<div class="mq rev" data-l="brand"><div></div></div>
+</section>
+
+<section class="cs"><div class="ph"><img src="img/aerial.jpg" alt=""></div><div class="in"><small>CASE 01 · KINNERET</small><h2>MAKE SENSE</h2><ul><li><b>10,000</b> אורחים</li><li><b>48</b> שעות</li><li><b>4</b> ברים</li><li><b>120</b> אנשי צוות</li><li><b>150</b> מטר בר</li></ul></div></section>
+<section class="cs"><div class="ph"><img src="img/inc-sunset2.jpg" alt=""></div><div class="in"><small>CASE 02 · KINNERET · 01.10</small><h2>INCOGNITO</h2><ul><li><b>4</b> ברים</li><li><b>47</b> ברמנים</li><li><b>5</b> מנהלים</li><li><b>15</b> שולחנות</li><li><b>543</b> בקבוקים</li></ul></div></section>
+
+<section class="end"><p>האירוע הבא שלכם מתחיל כאן.</p><a class="tel" href="tel:+972522752009">052-275-2009</a><a class="ig" href="https://www.instagram.com/kick_morethanbar">@KICK_MORETHANBAR</a></section>
+</div>
+
+<!-- ================= GALLERY PAGE ================= -->
+<div class="gal" id="gal" aria-hidden="true">
+<header><button class="bk" type="button">→ חזרה לאתר</button><img src="img/logo-cream.svg" alt="KICK"><span class="gc en">000</span></header>
+<div class="gh"><p class="en">WELCOME TO</p><h1 class="en">THE KICK EFFECT</h1></div>
+<nav class="gf"><button data-f="all" class="on">הכל</button><button data-f="fest">פסטיבלים</button><button data-f="ppl">אנשים</button><button data-f="bar">הבר</button><button data-f="brand">מותגים</button></nav>
+<div class="gg"></div>
+<div class="lb"><button class="x" type="button" aria-label="סגירה">✕</button><button class="pv" type="button" aria-label="הקודם">‹</button><img alt=""><button class="nx" type="button" aria-label="הבא">›</button><span class="n en"></span></div>
+</div>
+
+<!-- ================= FLASH ================= -->
+<div class="cx F" id="flash">
+<div class="top"><img src="img/logo-cream.svg" alt="KICK"><a href="tel:+972522752009">052-275-2009</a></div>
+
+<section class="hero"><video src="vid/promo.mp4" poster="img/promo-poster.jpg" muted loop playsinline autoplay></video>
+<div class="glass"><img src="img/mat/glass-logo.png" alt="KICK"></div>
+<div class="cap"><span>MORE THAN A BAR</span><span>SCROLL ↓</span></div>
+</section>
+
+<div class="tape"><div></div></div>
+
+<div class="sech proj"><h2>הפרויקט הענק האחרון שביצענו.</h2><span>48 שעות על שפת הכינרת.<br>הקמות שלקחו מספר ימים.</span></div>
+<section class="num">
+<div><img src="img/con/con03.jpg" alt=""><b data-n="12000">12,000</b><span><h3>אנשים</h3><p>באירוע אחד, על שפת הכינרת.</p></span></div>
+<div><img src="img/con/con02.jpg" alt=""><b data-n="210" data-u="M">210M</b><span><h3>מטר ברים</h3><p>הקמות שלקחו מספר ימים.</p></span></div>
+<div><img src="img/con/con07.jpg" alt=""><b data-n="110">110</b><span><h3>עובדים</h3><p>צוות אחד, לאורך כל האירוע.</p></span></div>
+<div><img src="img/con/con01.jpg" alt=""><b data-n="48" data-u="H">48H</b><span><h3>שעות ברצף</h3><p>בר פעיל מתחילת האירוע ועד סופו.</p></span></div>
+</section>
+
+
+
+
+<div class="sech"><h2>כל השירותים.<br>לכל סוגי האירועים.</h2><span>SERVICES / 06</span></div>
+<ul class="types"><li>פסטיבלים</li><li>מסיבות והפקות</li><li>אירועי חברה</li><li>השקות ואירועי מותג</li><li>אירועים פרטיים</li></ul>
+<section class="svc">
+<article><div class="ph"><img src="img/case-fridge.jpg" alt=""></div><b>01</b><h3>הקמת ברים</h3><p>תכנון, בנייה, קירור ולוגיסטיקה בכל לוקיישן.</p></article>
+<article><div class="ph"><img src="img/bn-crew.jpg" alt=""></div><b>02</b><h3>צוות בר</h3><p>ברמנים, ברבקים ומנהלי משמרת שעובדים כמו יחידה אחת.</p></article>
+<article><div class="ph"><img src="img/n-pos.jpg" alt=""></div><b>03</b><h3>קאש בר ואופן בר</h3><p>בר בתשלום או בר פתוח, במודל שמתאים לאירוע שלכם.</p></article>
+<article><div class="ph"><img src="img/n-pour.jpg" alt=""></div><b>04</b><h3>תפריט וקוקטיילים</h3><p>תפריט שנבנה לקהל, לשעה ולקצב של האירוע.</p></article>
+<article><div class="ph"><img src="img/n-ciroc.jpg" alt=""></div><b>05</b><h3>הפעלות מותג</h3><p>המותג שלכם במרכז הבר, מהשילוט ועד ההגשה.</p></article>
+<article><div class="ph"><img src="img/bn-bar.jpg" alt=""></div><b>06</b><h3>ניהול בשטח</h3><p>מנהל שלנו בכל בר, מהפתיחה ועד הסגירה.</p></article>
+</section>
+
+<section class="fx" data-s="fx"><div class="pin">
+<canvas class="stars"></canvas>
+<div class="grid g1"></div>
+<div class="ttl"><h2 class="en" data-t="THE KICK EFFECT"><small>WELCOME TO</small>THE KICK<br>EFFECT</h2></div>
+<div class="sp"></div>
+<div class="hud"><span class="cnt">000 / 000</span><i><u></u></i><a class="gbtn" href="#flash">לגלריה המלאה ←</a></div>
+</div></section>
+
+<section class="walls">
+<div class="wall"><h2>הפקות שעובדות איתנו קבוע</h2><span>PRODUCTIONS</span><div class="lg" data-l="prod"></div></div>
+<div class="wall k"><h2>מותגי אלכוהול שעובדים איתנו קבוע</h2><span>BRANDS</span><div class="lg" data-l="brand"></div></div>
+</section>
+
+<footer class="ft">
+<video src="vid/aerial.mp4" poster="img/aerial-poster.jpg" muted loop playsinline autoplay></video>
+<div class="in">
+<p class="k en">NEXT ONE IS YOURS</p>
+<h2>האירוע הבא שלכם<br><em>מתחיל בשיחה אחת.</em></h2>
+<a class="ring" href="tel:+972522752009" aria-label="דברו איתנו"><svg viewBox="0 0 200 200"><defs><path id="rg" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text direction="ltr"><textPath href="#rg" startOffset="0">LET'S TALK ✱ CALL US ✱ LET'S TALK ✱ CALL US ✱ </textPath></text></svg><b>↗</b></a>
+<div class="row"><a class="tel en" href="tel:+972522752009">052-275-2009</a><img src="img/logo-cream.svg" alt="KICK"><a class="ig" href="https://www.instagram.com/kick_morethanbar" dir="ltr">@kick_morethanbar</a></div>
+</div>
+<p class="cr" dir="ltr">KICK · MORE THAN A BAR · ISRAEL</p>
+</footer>
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const L={prod:['make-sense','vortex','connection','moksha','one-of-us','unity','off-the-record','disco-panorama','otenteam','oh-no','life-is-simple','vn'],
+brand:['carlsberg','tuborg','smirnoff','smirnoff-ice','ciroc','belvedere','ketel-one','don-julio-1942','johnnie-walker','jw-blonde','gordons','captain-morgan','somersby','carlsberg-luma','coca-cola','ouzo-12']};
+const im=n=>'<img src="img/clients/'+n+'.png" alt="'+n+'" loading="lazy">';
+$$('.R .mq').forEach(m=>{const h=L[m.dataset.l].map(im).join('');m.firstElementChild.innerHTML=h+h});
+$$('.F .lg').forEach(g=>g.innerHTML=L[g.dataset.l].map(n=>'<i>'+im(n)+'</i>').join(''));
+/* rave: words */
+const say=$('.R .say');say.innerHTML=say.textContent.trim().split(/\s+/).map(w=>'<i'+(/\d/.test(w)?' class="n"':'')+'>'+w+'</i>').join(' ');
+const words=$$('i',say);
+/* flash: tape + tunnel cards */
+const tp=['MORE THAN A BAR','FESTIVALS','12,000 GUESTS','210M OF BAR','110 CREW','48 HOURS','KINNERET'];
+$('.F .tape div').innerHTML=[...tp,...tp].map(t=>'<span>'+t+' ✱</span>').join('');
+const FP=['film04','con/con03','n-djs','night001','film06','promo005','n-red','con/con04','film01','night016','n-xl','film09','inc-lasers','promo016','film12','con/con02','n-moksha','night005','film15','n-ciroc','promo007','con/con05','film08','pro-teal'];
+const sp=$('.F .fx .sp'),GAP=520;
+sp.innerHTML=FP.map((f,i)=>'<div class="card"><img src="img/'+f+'.jpg" alt=""><i></i><s>KE·'+String(i+1).padStart(3,'0')+' </s></div>').join('');
+const cards=$$('.card',sp).map((el,i)=>{const a=i*2.39996,r=.2+((i*7)%5)*.035;const im=$('img',el);const f=()=>el.classList.toggle('pt',im.naturalHeight>im.naturalWidth);im.complete?f():im.onload=f;const sd=i%2?1:-1;return{el,x:sd*(.23+((i*7)%3)*.03),y:Math.sin(a)*.13,r:-sd*22}});
+const fx=$('.F .fx'),ttl=$('.F .fx .ttl h2'),cnt=$('.F .fx .cnt'),bar=$('.F .fx .hud u'),g1=$('.F .fx .g1'),glass=$('.F .glass img');
+const DIST=cards.length*GAP+900;let cam=0,lt=0,run=false;
+function fxDraw(){const N=cards.length,m=innerWidth<800;
+ cards.forEach((c,i)=>{const z=-i*GAP+cam-900;
+  const o=cl((z+2400)/800)*(1-cl((z-300)/350));
+  c.el.style.opacity=o;c.el.style.visibility=o<=0?'hidden':'visible';
+  if(o>0)c.el.style.transform='translate3d(calc(-50% + '+c.x*(m?62:100)+'vw),calc(-50% + '+c.y*100+'vh),'+z+'px) rotateY('+c.r*(m?.5:1)+'deg)';});
+ const k=cl(cam/DIST),n=Math.min(N,Math.max(0,Math.round((cam-300)/GAP)));
+ cnt.textContent=String(n).padStart(3,'0')+' / '+String(N).padStart(3,'0');bar.style.width=k*100+'%';
+ g1.style.backgroundPosition='0 '+(cam*.5)+'px';
+ ttl.style.transform='scale('+(1+k*.12)+')';}
+/* warp stars */
+const cv=$('.F .fx .stars'),cx2=cv.getContext('2d');let ST=[],vis=false,pc=0;
+function rs(){cv.width=cv.clientWidth;cv.height=cv.clientHeight}
+for(let i=0;i<150;i++)ST.push({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random(),c:'#fff'});
+function stars(v){const w=cv.width,h=cv.height;cx2.clearRect(0,0,w,h);const sp=.0016+Math.min(.05,Math.abs(v)*.000022);
+ for(const s of ST){const z0=s.z;s.z-=sp;if(s.z<=.02){s.x=Math.random()*2-1;s.y=Math.random()*2-1;s.z=1;continue}
+  const x0=w/2+s.x/z0*w*.5,y0=h/2+s.y/z0*h*.5,x1=w/2+s.x/s.z*w*.5,y1=h/2+s.y/s.z*h*.5;
+  cx2.strokeStyle=s.c;cx2.globalAlpha=Math.min(1,(1-s.z)*1.4);cx2.lineWidth=(1-s.z)*2.2+.3;cx2.beginPath();cx2.moveTo(x0,y0);cx2.lineTo(x1,y1);cx2.stroke()}}
+function fxLoop(t){const tgt=prog(fx)*DIST,dt=Math.min(.05,(t-lt)/1000||.016);lt=t;
+ const vmax=DIST/3*dt,d=tgt-cam;cam+=Math.sign(d)*Math.min(Math.abs(d),Math.max(vmax*.02,Math.min(vmax,Math.abs(d)*.16)));
+ fxDraw();stars((cam-pc)/dt);pc=cam;
+ if(vis&&cur==='flash')requestAnimationFrame(fxLoop);else run=false}
+function kick(){if(!run&&vis){run=true;lt=performance.now();rs();requestAnimationFrame(fxLoop)}}
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;kick()}).observe(fx);addEventListener('resize',rs);
+/* gallery page */
+const GP={fest:['con/con03','inc-lasers','con/con01','night016','inc-sunset','con/con04','night019','aerial','con/con07','inc-night','night020','con/con02','inc-sunset2','promo017','con/con05','promo011','promo007'],
+ppl:['film04','n-djs','film06','promo005','film01','n-red','film09','night005','film12','n-moksha','film02','promo016','film15','night011','film08','bn-fest','film20','night026','film05','bn-events','film13','promo022','film19','bn-crew','film03','film21','bn-bar','film11','film14','film10','film07','promo021'],
+bar:['pro-teal','n-pour','case-fridge','n-pos','promo010','promo018','promo019','promo008'],
+brand:['n-ciroc','night001','n-xl','night002','bn-brands','night025','bn-menu','con/con06']};
+const gal=$('#gal'),gg=$('.gg',gal),lb=$('.lb',gal),lbi=$('img',lb);let GL=[],gi=0,built=false;
+function gBuild(){if(built)return;built=true;const ks=Object.keys(GP),mx=Math.max(...ks.map(k=>GP[k].length));
+ for(let i=0;i<mx;i++)ks.forEach(k=>{if(GP[k][i])GL.push({f:GP[k][i],k})});
+ gg.innerHTML=GL.map((g,i)=>'<figure data-k="'+g.k+'" data-i="'+i+'"><img src="img/'+g.f+'.jpg" alt="" loading="lazy"><figcaption>KE·'+String(i+1).padStart(3,'0')+'</figcaption></figure>').join('');
+ const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{root:gal,rootMargin:'0px 0px -6% 0px'});
+ $$('figure',gg).forEach(f=>{o.observe(f);f.onclick=()=>lOpen(+f.dataset.i)});gCount()}
+function gVis(){return $$('figure:not(.hide)',gg).map(f=>+f.dataset.i)}
+function gCount(){$('.gc',gal).textContent=String(gVis().length).padStart(3,'0')+' PHOTOS'}
+function gOpen(){gBuild();gal.classList.add('on');gal.setAttribute('aria-hidden','false');document.body.classList.add('lock');gal.scrollTop=0}
+function gClose(){lb.classList.remove('on');gal.classList.remove('on');gal.setAttribute('aria-hidden','true');document.body.classList.remove('lock')}
+function lOpen(i){gi=i;lbi.src='img/'+GL[i].f+'.jpg';const v=gVis();$('.n',lb).textContent=String(v.indexOf(i)+1).padStart(3,'0')+' / '+String(v.length).padStart(3,'0');lb.classList.add('on')}
+function lStep(d){const v=gVis();lOpen(v[(v.indexOf(gi)+d+v.length)%v.length])}
+$('.bk',gal).onclick=gClose;$('.x',lb).onclick=()=>lb.classList.remove('on');$('.pv',lb).onclick=()=>lStep(-1);$('.nx',lb).onclick=()=>lStep(1);
+lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
+let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)lStep(d<0?1:-1)});
+addEventListener('keydown',e=>{if(!gal.classList.contains('on'))return;if(e.key==='Escape'){lb.classList.contains('on')?lb.classList.remove('on'):gClose()}else if(lb.classList.contains('on')){if(e.key==='ArrowRight')lStep(1);if(e.key==='ArrowLeft')lStep(-1)}});
+$$('.gf button',gal).forEach(b=>b.onclick=()=>{$$('.gf button',gal).forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;$$('figure',gg).forEach(g=>g.classList.toggle('hide',f!=='all'&&g.dataset.k!==f));gCount()});
+$('.F .gbtn').onclick=e=>{e.preventDefault();gOpen()};
+addEventListener('mousemove',e=>{if(cur!=='flash'||scrollY>innerHeight)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;glass.style.transform='rotateY('+x*14+'deg) rotateX('+(-y*10)+'deg)'});
+/* scroll engine */
+function prog(el){const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return cl(-r.top/h)}
+let cur='rave',tick=false;
+function frame(){tick=false;
+ if(cur==='rave'){
+  let p=prog($('.R .s1'));const e=p*p*p;
+  $('.R .mask img').style.transform='scale('+(1+e*70)+')';
+  $('.R .mask').style.opacity=1-cl((p-.72)/.2);
+  $('.R .s1 .cap').style.opacity=1-cl(p/.25);
+  p=prog($('.R .s2'));const n=Math.round(cl(p/.85)*words.length);
+  words.forEach((w,i)=>w.classList.toggle('on',i<n));
+  const s3=$('.R .s3');p=prog(s3);
+  $('.R .trk').style.transform='translate3d('+(-p*3*innerWidth)+'px,0,0)';
+ }else{
+  kick();
+ }
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
+addEventListener('resize',frame);
+/* flash numbers: count + photo reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{const d=e.target;
+ if(d.matches('.pol')){d.classList.toggle('in',e.isIntersecting&&e.intersectionRatio>.6);return}
+ d.classList.toggle('hot',e.isIntersecting&&innerWidth<800);
+ if(e.isIntersecting&&!d.dataset.done){d.dataset.done=1;const b=$('b',d),n=+b.dataset.n,u=b.dataset.u||'',t0=performance.now();
+  (function st(t){const k=cl((t-t0)/1100),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=v.toLocaleString('en-US')+u;if(k<1)requestAnimationFrame(st)})(t0)}
+}),{threshold:[.6,.75]});
+$$('.F .num div').forEach(d=>io.observe(d));
+const io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting&&innerWidth<800)),{threshold:.6});$$('.F .svc article').forEach(a=>io2.observe(a));
+$$('.F .num div').forEach(d=>{d.onmouseenter=()=>d.classList.add('hot');d.onmouseleave=()=>d.classList.remove('hot')});
+/* switch */
+function show(c){if(!document.getElementById(c))c='rave';cur=c;
+ $$('.cx').forEach(x=>x.classList.toggle('on',x.id===c));
+ $$('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
+ scrollTo(0,0);const v=$('.R video'),v2=$('.F .hero video');if(c==='rave'){v.play().catch(()=>{});v2.pause()}else{v.pause();v2.play().catch(()=>{});$('.F .ft video').play().catch(()=>{})}
+ requestAnimationFrame(frame)}
+$$('#sw button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.c;show(b.dataset.c)});
+
+show('flash');
+</script>
+</body>
+</html>
