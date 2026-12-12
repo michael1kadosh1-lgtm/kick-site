@@ -1,2 +1,4 @@
 [build]
   publish = "."
+
+# publish directory is the repo root
