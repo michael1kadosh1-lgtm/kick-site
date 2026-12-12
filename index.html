@@ -159,16 +159,16 @@ a{color:inherit;text-decoration:none}
 .F .pol li b{color:#FFB000;font-weight:900}
 .F .walls{margin-top:clamp(80px,13vh,150px);border-top:1px solid #0B0B0B;display:grid;grid-template-columns:1fr 1fr}
 .F .wall{padding:clamp(34px,5vw,80px) clamp(18px,4vw,56px)}
-.F .wall{background:#FFFDF8}.F .wall.k{background:var(--a);color:#0B0B0B}
+.F .wall{background:#FFFDF8}.F .wall.k{background:#fff;color:#0B0B0B;border-inline-start:1px solid #0B0B0B}
 .F .wall h2{font:900 clamp(34px,5vw,84px)/.95 'Heebo';letter-spacing:-.04em}
-.F .wall>span{display:block;font:400 12px 'Share Tech Mono';letter-spacing:.16em;direction:ltr;text-align:right;margin:10px 0 30px;color:var(--a)}.F .wall.k>span{color:#0B0B0B}
+.F .wall>span{display:block;font:400 12px 'Share Tech Mono';letter-spacing:.16em;direction:ltr;text-align:right;margin:10px 0 30px;color:var(--a)}
 .F .lg{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
 .F .wall.k .lg{grid-template-columns:repeat(4,1fr)}
 .F .lg i{aspect-ratio:3/2;position:relative;display:block;border:1px solid rgba(0,0,0,.12);margin:-.5px;transition:background .25s}
-.F .wall.k .lg i{border-color:rgba(0,0,0,.22)}
+.F .wall.k .lg img{filter:none;inset:16% 12%;width:76%;height:68%;transition:transform .3s}.F .wall.k .lg i:hover img{transform:scale(1.08)}
 .F .lg img{position:absolute;inset:20% 16%;width:68%;height:60%;max-width:none;object-fit:contain;filter:brightness(0)}
 
-.F .lg i:hover{background:var(--a)}.F .wall.k .lg i:hover{background:#FFFDF8}
+.F .lg i:hover{background:var(--a)}.F .wall.k .lg i:hover{background:#F3F0E8}
 .F .end{padding:clamp(80px,14vh,170px) clamp(18px,4vw,56px);text-align:center}
 .F .end p{font:900 clamp(24px,3.4vw,50px)/1.1 'Heebo';letter-spacing:-.03em}
 .F .end a.tel{display:inline-block;font:400 clamp(58px,15vw,270px)/.9 'Anton';direction:ltr;margin:14px 0;color:var(--a);transition:transform .3s}
@@ -273,6 +273,48 @@ body.lock{overflow:hidden}
 .F .num{grid-template-columns:1fr}.F .num div{min-height:0;gap:18px}.F .num div:nth-child(odd){border-inline-end:0}
 .F .cases,.F .walls{grid-template-columns:1fr}.F .pol:nth-child(2){margin-top:0}
 .F .wall.k .lg{grid-template-columns:repeat(4,1fr)}.F .sech{flex-direction:column;align-items:flex-start}}
+/* what we do + services index */
+.F .what{padding:clamp(64px,12vh,140px) clamp(18px,4vw,56px) 0}
+.F .what small,.F .evt small{display:block;font:400 12px 'Share Tech Mono';letter-spacing:.2em;direction:ltr;text-align:right;color:var(--a);margin-bottom:16px}
+.F .what p{font:900 clamp(34px,6vw,108px)/1.02 'Heebo';letter-spacing:-.045em;max-width:14em}
+.F .what p span{opacity:.13;transition:opacity .35s,color .35s}
+.F .what p span.on{opacity:1}
+.F .what p span.k.on{color:var(--a)}
+.F .sech.sv{padding-top:clamp(56px,9vh,110px)}
+.F .sv2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,64px);padding:0 clamp(18px,4vw,56px);align-items:start}
+.F .sv2 ol{list-style:none;border-top:2px solid #0B0B0B}
+.F .sv2 ol>li{border-bottom:2px solid #0B0B0B;padding:clamp(14px,1.7vw,24px) 0;display:grid;grid-template-columns:clamp(40px,4.6vw,78px) minmax(0,1fr);column-gap:clamp(8px,1.4vw,22px);align-items:start}
+.F .sv2 ol>li>b{font:400 clamp(22px,2.4vw,40px)/1 'Anton';color:var(--a);padding-top:.42em;direction:ltr;text-align:right;transition:color .25s}
+.F .sv2 h3{font:900 clamp(36px,5.2vw,94px)/.98 'Heebo';letter-spacing:-.045em;transition:color .25s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.F .sv2 ol>li.on h3{color:var(--a);transform:translateX(-.1em)}
+.F .sv2 .more{grid-column:2;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
+.F .sv2 .more>div{overflow:hidden;min-height:0}
+.F .sv2 ol>li.on .more{grid-template-rows:1fr}
+.F .sv2 p{font:500 clamp(16px,1.45vw,22px)/1.45 'Heebo';margin-top:12px;max-width:26em}
+.F .sv2 .tg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-bottom:6px}
+.F .sv2 .tg i{font:700 clamp(13px,1.05vw,16px) 'Heebo';font-style:normal;border:1.5px solid #0B0B0B;border-radius:99px;padding:6px 14px}
+.F .sv2 figure{display:none}
+.F .sv2 .stage{position:sticky;top:11vh;height:78vh;overflow:hidden;background:#D9D4C7}
+.F .sv2 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity .45s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.F .sv2 .stage img.on{opacity:1;transform:none}
+.F .sv2 .stage::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent)}
+.F .sv2 .stage .st{position:absolute;z-index:2;inset:auto 18px 16px 18px;display:flex;justify-content:space-between;align-items:end;direction:ltr;font:400 clamp(15px,1.3vw,20px) 'Share Tech Mono';letter-spacing:.12em;color:#FF8A1E;text-shadow:0 0 8px rgba(255,138,30,.5)}
+.F .evt{padding:clamp(48px,8vh,96px) clamp(18px,4vw,56px) 0}
+.F .evt h3{font:900 clamp(30px,4.4vw,76px)/1 'Heebo';letter-spacing:-.04em;margin-bottom:clamp(16px,2vw,28px)}
+.F .evt .types{padding:0;gap:clamp(8px,1vw,14px)}
+.F .evt .types li{font:800 clamp(18px,2.3vw,36px) 'Heebo';letter-spacing:-.02em;padding:clamp(9px,1vw,14px) clamp(18px,2.2vw,34px);border-width:2px}
+.F .cta{margin:clamp(40px,7vh,84px) clamp(18px,4vw,56px) 0;background:var(--a);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:clamp(18px,2.4vw,34px) clamp(18px,3vw,44px);font:900 clamp(22px,3.4vw,54px)/1 'Heebo';letter-spacing:-.03em;transition:background .25s,color .25s}
+.F .cta b{font:400 clamp(26px,4vw,66px)/1 'Anton';letter-spacing:0;direction:ltr}
+.F .cta:hover{background:#0B0B0B}
+@media(max-width:800px){
+.F .sv2{grid-template-columns:1fr}.F .sv2 .stage{display:none}
+.F .sv2 figure{display:block;position:relative;margin-top:14px;aspect-ratio:4/3;overflow:hidden}
+.F .sv2 figure img{width:100%;height:100%;object-fit:cover}
+.F .sv2 ol>li{grid-template-columns:34px minmax(0,1fr)}
+.F .sv2 .more{grid-column:1/-1}
+.F .cta{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media(max-width:560px){.F .top nav{gap:10px}.F .top nav button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.R .mq div,.F .tape div,.R .s1 .cap span{animation:none}}
 #sw{display:none}
 </style>
@@ -353,7 +395,7 @@ body.lock{overflow:hidden}
 
 <!-- ================= FLASH ================= -->
 <div class="cx F" id="flash">
-<div class="top"><img src="img/logo-cream.svg" alt="KICK"><nav><button type="button" data-p="evp">אירועים</button><button type="button" data-p="gal">גלריה</button></nav><a href="tel:+972522752009">052-275-2009</a></div>
+<div class="top"><img src="img/logo-cream.svg" alt="KICK"><nav><button type="button" data-p="svc">שירותים</button><button type="button" data-p="evp">אירועים</button><button type="button" data-p="gal">גלריה</button></nav><a href="tel:+972522752009">052-275-2009</a></div>
 
 <section class="hero"><video src="vid/promo.mp4" poster="img/promo-poster.jpg" muted loop playsinline autoplay></video>
 <div class="glass"><img src="img/mat/glass-logo.png" alt="KICK"></div>
@@ -361,6 +403,25 @@ body.lock{overflow:hidden}
 </section>
 
 <div class="tape"><div></div></div>
+
+<section class="what" id="what"><small>WHAT WE DO</small><p>אנחנו מקימים, מאיישים ומנהלים את הבר של האירוע שלכם. מקצה לקצה.</p></section>
+
+<div class="sech sv" id="svc"><h2>השירותים שלנו.</h2><span>SERVICES / 06</span></div>
+<section class="sv2">
+<ol>
+<li data-i="01"><b>01</b><h3>הקמת ברים</h3><div class="more"><div><p>בכל לוקיישן, מהשטח הריק ועד בר שעובד.</p><div class="tg"><i>תכנון</i><i>בנייה</i><i>קירור</i><i>לוגיסטיקה</i></div><figure><img src="img/case-fridge.jpg" alt="הקמת ברים" loading="lazy"></figure></div></div></li>
+<li data-i="02"><b>02</b><h3>צוות בר</h3><div class="more"><div><p>צוות שעובד כמו יחידה אחת.</p><div class="tg"><i>ברמנים</i><i>בארבקים</i><i>מנהלי משמרת</i></div><figure><img src="img/bn-crew.jpg" alt="צוות בר" loading="lazy"></figure></div></div></li>
+<li data-i="03"><b>03</b><h3>קאש בר ואופן בר</h3><div class="more"><div><p>במודל שמתאים לאירוע שלכם.</p><div class="tg"><i>בר בתשלום</i><i>בר פתוח</i></div><figure><img src="img/n-pos.jpg" alt="קאש בר ואופן בר" loading="lazy"></figure></div></div></li>
+<li data-i="04"><b>04</b><h3>תפריט וקוקטיילים</h3><div class="more"><div><p>תפריט שנבנה לקהל, לשעה ולקצב של האירוע.</p><figure><img src="img/n-pour.jpg" alt="תפריט וקוקטיילים" loading="lazy"></figure></div></div></li>
+<li data-i="05"><b>05</b><h3>הפעלות מותג</h3><div class="more"><div><p>המותג שלכם במרכז הבר.</p><div class="tg"><i>שילוט</i><i>הגשה</i></div><figure><img src="img/n-ciroc.jpg" alt="הפעלות מותג" loading="lazy"></figure></div></div></li>
+<li data-i="06"><b>06</b><h3>ניהול בשטח</h3><div class="more"><div><p>מנהל שלנו בכל בר, מהפתיחה ועד הסגירה.</p><figure><img src="img/bn-bar.jpg" alt="ניהול בשטח" loading="lazy"></figure></div></div></li>
+</ol>
+<div class="stage"><img src="img/case-fridge.jpg" alt=""><img src="img/bn-crew.jpg" alt=""><img src="img/n-pos.jpg" alt=""><img src="img/n-pour.jpg" alt=""><img src="img/n-ciroc.jpg" alt=""><img src="img/bn-bar.jpg" alt=""><div class="st"><span class="sn">01 / 06</span><span>KICK</span></div></div>
+</section>
+<div class="evt"><small>FOR EVERY EVENT</small><h3>לכל סוגי האירועים.</h3>
+<ul class="types"><li>פסטיבלים</li><li>מסיבות והפקות</li><li>אירועי חברה</li><li>השקות ואירועי מותג</li><li>אירועים פרטיים</li></ul></div>
+<a class="cta" href="tel:+972522752009"><span>צריכים בר לאירוע? דברו איתנו.</span><b>052-275-2009</b></a>
+
 
 <div class="sech proj"><h2>הפרויקט הענק האחרון שביצענו.</h2><span>48 שעות על שפת הכינרת.<br>הקמות שלקחו מספר ימים.</span></div>
 <section class="num">
@@ -373,16 +434,7 @@ body.lock{overflow:hidden}
 
 
 
-<div class="sech"><h2>כל השירותים.<br>לכל סוגי האירועים.</h2><span>SERVICES / 06</span></div>
-<ul class="types"><li>פסטיבלים</li><li>מסיבות והפקות</li><li>אירועי חברה</li><li>השקות ואירועי מותג</li><li>אירועים פרטיים</li></ul>
-<section class="svc">
-<article><div class="ph"><img src="img/case-fridge.jpg" alt=""></div><b>01</b><h3>הקמת ברים</h3><p>תכנון, בנייה, קירור ולוגיסטיקה בכל לוקיישן.</p></article>
-<article><div class="ph"><img src="img/bn-crew.jpg" alt=""></div><b>02</b><h3>צוות בר</h3><p>ברמנים, בארבקים ומנהלי משמרת שעובדים כמו יחידה אחת.</p></article>
-<article><div class="ph"><img src="img/n-pos.jpg" alt=""></div><b>03</b><h3>קאש בר ואופן בר</h3><p>בר בתשלום או בר פתוח, במודל שמתאים לאירוע שלכם.</p></article>
-<article><div class="ph"><img src="img/n-pour.jpg" alt=""></div><b>04</b><h3>תפריט וקוקטיילים</h3><p>תפריט שנבנה לקהל, לשעה ולקצב של האירוע.</p></article>
-<article><div class="ph"><img src="img/n-ciroc.jpg" alt=""></div><b>05</b><h3>הפעלות מותג</h3><p>המותג שלכם במרכז הבר, מהשילוט ועד ההגשה.</p></article>
-<article><div class="ph"><img src="img/bn-bar.jpg" alt=""></div><b>06</b><h3>ניהול בשטח</h3><p>מנהל שלנו בכל בר, מהפתיחה ועד הסגירה.</p></article>
-</section>
+
 
 <section class="fx" data-s="fx"><div class="pin">
 <canvas class="stars"></canvas>
@@ -414,9 +466,9 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const L={prod:['make-sense','vortex','connection','moksha','one-of-us','unity','off-the-record','disco-panorama','otenteam','oh-no','life-is-simple','vn'],
 brand:['carlsberg','tuborg','smirnoff','smirnoff-ice','ciroc','belvedere','ketel-one','don-julio-1942','johnnie-walker','jw-blonde','gordons','captain-morgan','somersby','carlsberg-luma','coca-cola','ouzo-12']};
-const im=n=>'<img src="img/clients/'+n+'.png" alt="'+n+'" loading="lazy">';
-$$('.R .mq').forEach(m=>{const h=L[m.dataset.l].map(im).join('');m.firstElementChild.innerHTML=h+h});
-$$('.F .lg').forEach(g=>g.innerHTML=L[g.dataset.l].map(n=>'<i>'+im(n)+'</i>').join(''));
+const im=(n,c)=>'<img src="img/clients/'+(c?'c/':'')+n+'.png" alt="'+n+'" loading="lazy">';
+$$('.R .mq').forEach(m=>{const h=L[m.dataset.l].map(n=>im(n)).join('');m.firstElementChild.innerHTML=h+h});
+$$('.F .lg').forEach(g=>g.innerHTML=L[g.dataset.l].map(n=>'<i>'+im(n,g.dataset.l==='brand')+'</i>').join(''));
 /* rave: words */
 const say=$('.R .say');say.innerHTML=say.textContent.trim().split(/\s+/).map(w=>'<i'+(/\d/.test(w)?' class="n"':'')+'>'+w+'</i>').join(' ');
 const words=$$('i',say);
@@ -480,7 +532,7 @@ function eOpen(){evp.classList.add('on');evp.setAttribute('aria-hidden','false')
 function eClose(){evp.classList.remove('on');evp.setAttribute('aria-hidden','true');document.body.classList.remove('lock')}
 $('.bk',evp).onclick=eClose;
 $$('.car',evp).forEach(c=>{const t=$('.trk',c),st=d=>t.scrollBy({left:d*Math.min(t.clientWidth*.8,520),behavior:'smooth'});$('.pv',c).onclick=()=>st(-1);$('.nx',c).onclick=()=>st(1)});
-$$('.F .top nav button').forEach(b=>b.onclick=()=>b.dataset.p==='gal'?gOpen():eOpen());
+$$('.F .top nav button').forEach(b=>b.onclick=()=>b.dataset.p==='gal'?gOpen():b.dataset.p==='svc'?$('#svc').scrollIntoView({behavior:'smooth'}):eOpen());
 addEventListener('keydown',e=>{if(e.key==='Escape'&&evp.classList.contains('on'))eClose()});
 $('.F .gbtn').onclick=e=>{e.preventDefault();gOpen()};
 addEventListener('mousemove',e=>{if(cur!=='flash'||scrollY>innerHeight)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;glass.style.transform='rotateY('+x*14+'deg) rotateX('+(-y*10)+'deg)'});
@@ -512,6 +564,18 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{const d=e.target;
 }),{threshold:[.6,.75]});
 $$('.F .num div').forEach(d=>io.observe(d));
 const io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting&&innerWidth<800)),{threshold:.6});$$('.F .svc article').forEach(a=>io2.observe(a));
+/* what we do: words light up on scroll */
+const wp=$('.F .what p'),KW=['מקימים','מאיישים','ומנהלים'];
+wp.innerHTML=wp.textContent.trim().split(/\s+/).map(w=>'<span'+(KW.includes(w.replace(/[.,]/g,''))?' class="k"':'')+'>'+w+'</span>').join(' ');
+const wsp=$$('span',wp);
+function whatUpd(){const r=wp.getBoundingClientRect();if(!r.height)return;const p=cl((innerHeight*.92-r.top)/(innerHeight*.5+r.height*.6)),n=Math.round(p*wsp.length);wsp.forEach((x,i)=>x.classList.toggle('on',i<n))}
+addEventListener('scroll',whatUpd,{passive:true});addEventListener('resize',whatUpd);whatUpd();
+/* services index */
+const svL=$$('.F .sv2 ol>li'),svI=$$('.F .sv2 .stage img'),svN=$('.F .sv2 .sn');
+function svOn(i){svL.forEach((l,k)=>l.classList.toggle('on',k===i));svI.forEach((m,k)=>m.classList.toggle('on',k===i));svN.textContent=String(i+1).padStart(2,'0')+' / '+String(svL.length).padStart(2,'0')}
+svOn(0);
+const svIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)svOn(svL.indexOf(e.target))}),{rootMargin:'-46% 0px -46% 0px'});
+svL.forEach((l,i)=>{svIO.observe(l);if(matchMedia('(hover:hover)').matches)l.addEventListener('mouseenter',()=>svOn(i))});
 $$('.F .num div').forEach(d=>{d.onmouseenter=()=>d.classList.add('hot');d.onmouseleave=()=>d.classList.remove('hot')});
 /* switch */
 function show(c){if(!document.getElementById(c))c='rave';cur=c;
