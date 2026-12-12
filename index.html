@@ -396,6 +396,7 @@ body.lock .F .wa{display:none}
 .mnu .was a{display:inline-flex;align-items:center;gap:10px;font:900 clamp(18px,1.9vw,26px) 'Heebo';background:#25D366;color:#fff;border-radius:99px;padding:16px 30px;transition:transform .2s}
 .mnu .was a:hover{transform:scale(1.04)}
 .mnu .was button{font:800 clamp(15px,1.4vw,18px) 'Heebo';background:none;border:2px solid #0B0B0B;border-radius:99px;padding:14px 24px;cursor:pointer;color:#0B0B0B}
+.mnu .wy{list-style:none;margin-top:22px;padding:18px 20px;border:2px solid #0B0B0B;background:#fff}.mnu .wy b{display:block;font:900 clamp(17px,1.6vw,22px) 'Heebo';margin-bottom:8px}.mnu .wy li{font:500 clamp(15px,1.3vw,18px)/1.5 'Heebo';padding-inline-start:18px;position:relative}.mnu .wy li::before{content:'';position:absolute;right:0;top:.62em;width:8px;height:8px;border-radius:9px;background:#FF3B00}
 @media(prefers-reduced-motion:reduce){.R .mq div,.F .tape div,.R .s1 .cap span{animation:none}}
 #sw{display:none}
 </style>
@@ -477,7 +478,7 @@ body.lock .F .wa{display:none}
 <div class="st" data-k="style"><b>05 / 07</b><h2>מה הקונספט של הבר?</h2><div class="op"><button type="button" data-v="light">בירה ויין</button><button type="button" data-v="full">בר מלא</button><button type="button" data-v="cocktail">קוקטיילים במרכז</button><button type="button" data-v="prem">פרימיום ובקבוקים לשולחן</button></div></div>
 <div class="st" data-k="budget" data-opt><b>06 / 07</b><h2>יש תקציב לאלכוהול?</h2><p>לא חובה. אפשר לדלג.</p><div class="num"><input type="number" inputmode="numeric" min="0" placeholder="0"><span>₪</span></div></div>
 <div class="st" data-k="about" data-opt><b>07 / 07</b><h2>ספרו לנו על האירוע.</h2><p>לוקיישן, תאריך, אווירה, בקשות מיוחדות. לא חובה.</p><textarea placeholder="למשל: חתונה על הים באוגוסט, קהל שאוהב טקילה"></textarea></div>
-<div class="st rs" data-k="res"><b>YOUR BAR</b><h2>הרשימה המומלצת לאירוע שלכם.</h2><div class="sum"></div><table><thead><tr><th>פריט</th><th style="text-align:left">כמות</th><th style="text-align:left">מחיר</th></tr></thead><tbody></tbody></table><div class="tot"><span>סה״כ במשלוח</span><span class="tv"></span></div><p class="nt"></p><div class="was"><a target="_blank" rel="noopener">שלחו לי את ההצעה בוואטסאפ</a><button type="button" class="rst">להתחיל מחדש</button></div></div>
+<div class="st rs" data-k="res"><b>YOUR BAR</b><h2>הרשימה המומלצת לאירוע שלכם.</h2><div class="sum"></div><table><thead><tr><th>פריט</th><th style="text-align:left">כמות</th><th style="text-align:left">מחיר</th></tr></thead><tbody></tbody></table><div class="tot"><span>סה״כ במשלוח</span><span class="tv"></span></div><ul class="wy"></ul><p class="nt"></p><div class="was"><a target="_blank" rel="noopener">שלחו לי את ההצעה בוואטסאפ</a><button type="button" class="rst">להתחיל מחדש</button></div></div>
 <div class="nv"><button type="button" class="bkk">→ הקודם</button><button type="button" class="nx">הבא ←</button></div>
 </div>
 </div>
@@ -668,25 +669,57 @@ const wsp=$$('span',wp);
 function whatUpd(){const r=wp.getBoundingClientRect();if(!r.height)return;const p=cl((innerHeight*.92-r.top)/(innerHeight*.5+r.height*.6)),n=Math.round(p*wsp.length);wsp.forEach((x,i)=>x.classList.toggle('on',i<n))}
 addEventListener('scroll',whatUpd,{passive:true});addEventListener('resize',whatUpd);whatUpd();
 /* menu builder: PRICES is filled from KICK's price list (null = price given on WhatsApp) */
-const PRICES={vodka:null,whisky:null,tequila:null,gin:null,rum:null,beer:null,wine:null,mixers:null,ice:null,cups:null};
-const MB_ITEMS=[['vodka','וודקה','בקבוק 700 מ״ל'],['whisky','וויסקי','בקבוק 700 מ״ל'],['tequila','טקילה','בקבוק 700 מ״ל'],['gin','ג׳ין','בקבוק 700 מ״ל'],['rum','רום ואפריטיף','בקבוק 700 מ״ל'],['beer','בירה','בקבוק 330 מ״ל'],['wine','יין','בקבוק 750 מ״ל'],['mixers','מיקסרים ושתייה קלה','ליטר'],['ice','קרח','ק״ג'],['cups','כוסות','יחידות']];
-const MB_SPLIT={light:[.5,.35,.15],full:[.3,.2,.5],cocktail:[.2,.15,.65],prem:[.15,.15,.7]};
+const PRICES={vodka:null,whisky:null,tequila:null,gin:null,rum:null,aperitif:null,beer:null,wine:null,bubbly:null,mixers:null,energy:null,citrus:null,ice:null,cups:null};
+const MB_ITEMS=[['vodka','וודקה','בקבוק 700 מ״ל'],['whisky','וויסקי','בקבוק 700 מ״ל'],['tequila','טקילה','בקבוק 700 מ״ל'],['gin','ג׳ין','בקבוק 700 מ״ל'],['rum','רום','בקבוק 700 מ״ל'],['aperitif','אפריטיף וליקרים','בקבוק 700 מ״ל'],['beer','בירה','בקבוק 330 מ״ל'],['wine','יין','בקבוק 750 מ״ל'],['bubbly','מבעבע להרמת כוסית','בקבוק 750 מ״ל'],['mixers','מיקסרים ושתייה קלה','ליטר'],['energy','משקה אנרגיה','פחית 250 מ״ל'],['citrus','לימון וליים','ק״ג'],['ice','קרח','ק״ג'],['cups','כוסות','יחידות']];
+/* share of drinks: [beer, wine, spirits] */
+const MB_SPLIT={light:[.55,.45,0],full:[.3,.2,.5],cocktail:[.18,.12,.7],prem:[.12,.13,.75]};
 const MB_TYPE={party:1.15,wedding:1,bday:1,corp:.8,launch:.85,other:1},MB_AGE={a18:1.15,a25:1.1,a35:1,a50:.8,mix:1};
-const MB_SPIRIT={a18:[.45,.08,.22,.13,.12],a25:[.4,.12,.2,.16,.12],a35:[.35,.2,.15,.18,.12],a50:[.3,.3,.1,.18,.12],mix:[.38,.16,.17,.16,.13]};
-function mbCalc(a){const drinks=a.guests*(a.hours+1)*MB_TYPE[a.type]*MB_AGE[a.age],sp=MB_SPLIT[a.style],spirit=drinks*sp[2],ss=MB_SPIRIT[a.age],up=Math.ceil,r5=x=>up(x/5)*5;
-return{vodka:up(spirit*ss[0]/14),whisky:up(spirit*ss[1]/14),tequila:up(spirit*ss[2]/14),gin:up(spirit*ss[3]/14),rum:up(spirit*ss[4]/14),beer:up(drinks*sp[0]/24)*24,wine:up(drinks*sp[1]/5),mixers:r5(spirit*.15+a.guests*.25),ice:r5(a.guests*.7),cups:up(drinks*1.2/50)*50}}
+/* share of spirits: vodka, whisky, tequila, gin, rum, aperitif */
+const MB_SPIRIT={a18:[.42,.07,.22,.12,.09,.08],a25:[.37,.11,.2,.15,.08,.09],a35:[.32,.19,.15,.17,.07,.1],a50:[.27,.3,.09,.16,.06,.12],mix:[.35,.15,.17,.15,.08,.1]};
+const MB_SK=['vodka','whisky','tequila','gin','rum','aperitif'];
+/* words in the free text that shift the list: [regex, key, factor, note] */
+const MB_WORDS=[[/טקילה/,'tequila',1.5,'יותר טקילה'],[/וו?יסקי/,'whisky',1.5,'יותר וויסקי'],[/וודקה/,'vodka',1.3,'יותר וודקה'],[/ג׳ין|ג'ין|גין/,'gin',1.5,'יותר ג׳ין'],[/רום|מוחיטו/,'rum',1.6,'יותר רום'],[/אפרול|שפריץ|קמפרי|אפריטיף/,'aperitif',1.8,'יותר אפריטיף'],[/יין/,'wine',1.3,'יותר יין'],[/בירה|בירות/,'beer',1.3,'יותר בירה'],[/שמפניה|קאווה|פרוסקו|מבעבע/,'bubbly',1.5,'יותר מבעבע']];
+function mbCalc(a){const up=Math.ceil,r5=x=>up(x/5)*5,why=[],txt=a.about||'';
+const per=Math.min(7,(a.hours<=4?a.hours+1:5+(a.hours-4)*.7)*MB_TYPE[a.type]*MB_AGE[a.age]),drinks=a.guests*per;
+why.push('בערך '+(Math.round(drinks/a.guests*10)/10)+' משקאות לאדם לאורך '+a.hours+' שעות');
+const sp=MB_SPLIT[a.style].slice();
+if(a.type==='corp'&&a.style!=='light'){sp[0]+=.05;sp[1]+=.05;sp[2]-=.1;why.push('אירוע חברה: יותר בירה ויין, פחות חריף')}
+if(a.type==='party'&&a.style!=='light'){sp[2]+=.08;sp[1]-=.08;why.push('מסיבה: יותר חריף, פחות יין')}
+if(a.age==='a50'){const d=Math.min(.08,sp[0]);sp[0]-=d;sp[1]+=d;why.push('גילאי 50 ומעלה: יותר יין ווויסקי')}
+if(a.age==='a18'){const d=Math.min(.06,sp[1]);sp[1]-=d;sp[0]+=d;why.push('קהל צעיר: יותר וודקה, טקילה ובירה')}
+const spirit=drinks*sp[2],ss=MB_SPIRIT[a.age],q={};
+MB_SK.forEach((k,x)=>q[k]=spirit*ss[x]/14);
+if(a.style==='cocktail'){q.aperitif*=1.6;q.rum*=1.4;q.gin*=1.2;why.push('קוקטיילים במרכז: יותר ג׳ין, רום ואפריטיף, ולימון וליים טריים')}
+if(a.style==='prem'){why.push('פרימיום: בקבוקים לשולחן, בערך בקבוק לכל '+Math.max(4,Math.round(a.guests/Math.max(1,spirit/14)))+' אנשים')}
+q.beer=drinks*sp[0];q.wine=drinks*sp[1]/5;
+q.bubbly=a.type==='wedding'?a.guests/7:(a.type==='launch'?a.guests/10:0);
+if(q.bubbly)why.push(a.type==='wedding'?'חתונה: מבעבע להרמת כוסית':'השקה: מבעבע לקבלת הפנים');
+q.mixers=spirit*.15+a.guests*.25;
+q.energy=(a.type==='party'||a.age==='a18')&&sp[2]>0?spirit*.12:0;
+q.citrus=a.style==='cocktail'?spirit/30:(sp[2]>0?spirit/90:0);
+let ice=a.guests*(a.style==='cocktail'?1:.7);
+if(/קיץ|ים\b|חוף|בריכה|שטח|בחוץ|חוץ|יולי|אוגוסט|יוני|חם/.test(txt)){ice*=1.4;q.beer*=1.15;why.push('אירוע בחוץ או בחום: יותר קרח ובירה')}
+if(/חורף|קר\b|דצמבר|ינואר|פברואר/.test(txt)){q.whisky*=1.3;q.wine*=1.15;why.push('חורף: יותר וויסקי ויין')}
+MB_WORDS.forEach(([re,k,f,n])=>{if(re.test(txt)&&q[k]>0){q[k]*=f;why.push('ביקשתם: '+n)}});
+if(/בלי אלכוהול|ללא אלכוהול|לא שותים|נהגים|ילדים/.test(txt)){q.mixers*=1.5;why.push('יותר שתייה קלה למי שלא שותה')}
+q.ice=ice;q.cups=drinks*1.2;
+const o={};MB_SK.concat(['wine','bubbly']).forEach(k=>o[k]=q[k]>0?up(q[k]):0);
+o.beer=q.beer>0?up(q.beer/24)*24:0;o.mixers=r5(q.mixers);o.energy=q.energy>0?up(q.energy/24)*24:0;o.citrus=q.citrus>0?up(q.citrus):0;o.ice=r5(q.ice);o.cups=up(q.cups/50)*50;
+return{q:o,why}}
 const mnu=$('#mnu'),mSt=$$('.st',mnu),mBar=$('.pg i',mnu),mNx=$('.nv .nx',mnu),mBk=$('.nv .bkk',mnu),mA={};let mI=0;
 const nf=n=>n.toLocaleString('en-US');
 function mVal(st){const k=st.dataset.k;if(k==='guests'||k==='budget'){const v=parseInt($('input',st).value,10);return v>0?v:null}if(k==='about')return $('textarea',st).value.trim()||null;const b=$('.op button.on',st);return b?b.dataset.v:null}
 function mLbl(k){const b=$('.st[data-k="'+k+'"] .op button.on',mnu);return b?b.textContent:''}
 function mShow(i){mI=i;mSt.forEach((x,k)=>x.classList.toggle('on',k===i));const last=i===mSt.length-1;mBar.style.width=(i/(mSt.length-1)*100)+'%';$('.nv',mnu).style.display=last?'none':'flex';mBk.hidden=i===0;mNx.textContent=i===mSt.length-2?'לרשימה שלי ←':'הבא ←';mChk();mnu.scrollTop=0;if(last)mRes()}
 function mChk(){const st=mSt[mI];mNx.disabled=!('opt' in st.dataset)&&mVal(st)===null}
-function mRes(){mSt.forEach(st=>{if(st.dataset.k!=='res')mA[st.dataset.k]=mVal(st)});mA.hours=+mA.hours;const q=mbCalc(mA);
+function mRes(){mSt.forEach(st=>{if(st.dataset.k!=='res')mA[st.dataset.k]=mVal(st)});mA.hours=+mA.hours;const r=mbCalc(mA),q=r.q,items=MB_ITEMS.filter(([k])=>q[k]>0);
+if(mA.budget)r.why.push('תקציב: ₪'+nf(mA.budget)+', שהם בערך ₪'+nf(Math.round(mA.budget/mA.guests))+' לאדם. נתאים את המותגים והכמויות אליו');
 $('.sum',mnu).innerHTML=[nf(mA.guests)+' אנשים',mLbl('type'),mLbl('age'),mLbl('hours'),mLbl('style')].map(t=>'<i>'+t+'</i>').join('');
-let tot=0,all=true;$('tbody',mnu).innerHTML=MB_ITEMS.map(([k,n,u])=>{const pr=PRICES[k];if(pr==null)all=false;else tot+=pr*q[k];return '<tr><td>'+n+'<small>'+u+'</small></td><td class="q">'+nf(q[k])+'</td><td class="pr">'+(pr==null?'בוואטסאפ':'₪'+nf(pr*q[k]))+'</td></tr>'}).join('');
+let tot=0,all=true;$('tbody',mnu).innerHTML=items.map(([k,n,u])=>{const pr=PRICES[k];if(pr==null)all=false;else tot+=pr*q[k];return '<tr><td>'+n+'<small>'+u+'</small></td><td class="q">'+nf(q[k])+'</td><td class="pr">'+(pr==null?'בוואטסאפ':'₪'+nf(pr*q[k]))+'</td></tr>'}).join('');
 $('.tv',mnu).textContent=all?'₪'+nf(tot):'הצעת מחיר בוואטסאפ';
-$('.nt',mnu).textContent='הכמויות הן המלצה ראשונית לפי הפרטים שמילאתם. את הרשימה הסופית והמחיר סוגרים איתנו בוואטסאפ.'+(mA.budget?' נתאים את הרשימה לתקציב של ₪'+nf(mA.budget)+'.':'');
-const L=['היי KICK, הרכבתי תפריט לאירוע באתר:','',nf(mA.guests)+' אנשים | '+mLbl('type')+' | גילאים '+mLbl('age')+' | '+mLbl('hours')+' | '+mLbl('style')];if(mA.budget)L.push('תקציב: ₪'+nf(mA.budget));if(mA.about)L.push('על האירוע: '+mA.about);L.push('','הרשימה המומלצת:');MB_ITEMS.forEach(([k,n,u])=>L.push('• '+n+': '+nf(q[k])+' ('+u+')'));L.push('','אשמח להצעת מחיר למשלוח.');
+$('.wy',mnu).innerHTML='<b>איך בנינו את הרשימה</b>'+r.why.map(t=>'<li>'+t+'</li>').join('');
+$('.nt',mnu).textContent='הכמויות הן המלצה ראשונית לפי הפרטים שמילאתם. את הרשימה הסופית והמחיר סוגרים איתנו בוואטסאפ.';
+const L=['היי KICK, הרכבתי תפריט לאירוע באתר:','',nf(mA.guests)+' אנשים | '+mLbl('type')+' | גילאים '+mLbl('age')+' | '+mLbl('hours')+' | '+mLbl('style')];if(mA.budget)L.push('תקציב: ₪'+nf(mA.budget));if(mA.about)L.push('על האירוע: '+mA.about);L.push('','הרשימה המומלצת:');items.forEach(([k,n,u])=>L.push('• '+n+': '+nf(q[k])+' ('+u+')'));L.push('','אשמח להצעת מחיר למשלוח.');
 $('.was a',mnu).href='https://wa.me/972522752009?text='+encodeURIComponent(L.join('\n'))}
 function mOpen(){mnu.classList.add('on');mnu.setAttribute('aria-hidden','false');document.body.classList.add('lock');mShow(0)}
 function mClose(){mnu.classList.remove('on');mnu.setAttribute('aria-hidden','true');document.body.classList.remove('lock')}
