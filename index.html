@@ -315,6 +315,31 @@ body.lock{overflow:hidden}
 .F .cta{flex-direction:column;align-items:flex-start;gap:8px}
 }
 @media(max-width:560px){.F .top nav{gap:10px}.F .top nav button{font-size:13px}}
+.F .sv3{padding:0 clamp(18px,4vw,56px)}
+.F .sv3 .trk{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.2vw,18px)}
+.F .sv3 article{position:relative;overflow:hidden;aspect-ratio:4/5;color:#fff;display:flex;align-items:flex-end;background:#111;opacity:0;transform:translateY(40px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.F .sv3 article.in{opacity:1;transform:none}
+.F .sv3 article:nth-child(3n+2){transition-delay:.1s}.F .sv3 article:nth-child(3n){transition-delay:.2s}
+.F .sv3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.F .sv3 article:hover img{transform:scale(1.07)}
+.F .sv3 article::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.25) 55%,rgba(0,0,0,.05))}
+.F .sv3 article>b{position:absolute;z-index:2;top:clamp(12px,1.6vw,22px);right:clamp(14px,1.8vw,26px);font:400 clamp(44px,5vw,84px)/1 'Anton';color:var(--a);direction:ltr}
+.F .sv3 .tx{position:relative;z-index:2;padding:clamp(16px,2vw,30px)}
+.F .sv3 h3{font:900 clamp(30px,3.5vw,60px)/.98 'Heebo';letter-spacing:-.04em}
+.F .sv3 p{font:500 clamp(15px,1.25vw,19px)/1.4 'Heebo';margin-top:8px;color:#EDEDED}
+.F .sv3 .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.F .sv3 .tg i{font:700 clamp(12px,1vw,15px) 'Heebo';font-style:normal;border:1.5px solid rgba(255,255,255,.75);border-radius:99px;padding:5px 12px}
+.F .sv3 .dots{display:none}
+@media(max-width:800px){
+.F .sv3{padding:0}
+.F .sv3 .trk{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px;scroll-padding-inline:18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.F .sv3 .trk::-webkit-scrollbar{display:none}
+.F .sv3 article{flex:0 0 80vw;scroll-snap-align:start;opacity:1;transform:none}
+.F .sv3 h3{font-size:34px}
+.F .sv3 .dots{display:flex;justify-content:center;gap:7px;margin-top:16px}
+.F .sv3 .dots i{width:7px;height:7px;border-radius:9px;background:rgba(0,0,0,.2);transition:width .3s,background .3s}
+.F .sv3 .dots i.on{width:26px;background:var(--a)}
+}
 @media(prefers-reduced-motion:reduce){.R .mq div,.F .tape div,.R .s1 .cap span{animation:none}}
 #sw{display:none}
 </style>
@@ -404,20 +429,17 @@ body.lock{overflow:hidden}
 
 <div class="tape"><div></div></div>
 
-<section class="what" id="what"><small>WHAT WE DO</small><p>אנחנו מקימים, מאיישים ומנהלים את הבר של האירוע שלכם. מקצה לקצה.</p></section>
+<section class="what" id="what"><small>WHAT WE DO</small><p>אנחנו מתכננים, מקימים, מנהלים ומשדרגים את הבר ואת תוצאות הבר של האירוע שלכם. מקצה לקצה.</p></section>
 
 <div class="sech sv" id="svc"><h2>השירותים שלנו.</h2><span>SERVICES / 06</span></div>
-<section class="sv2">
-<ol>
-<li data-i="01"><b>01</b><h3>הקמת ברים</h3><div class="more"><div><p>בכל לוקיישן, מהשטח הריק ועד בר שעובד.</p><div class="tg"><i>תכנון</i><i>בנייה</i><i>קירור</i><i>לוגיסטיקה</i></div><figure><img src="img/con/con07.jpg" alt="הקמת ברים" loading="lazy"></figure></div></div></li>
-<li data-i="02"><b>02</b><h3>צוות בר</h3><div class="more"><div><p>צוות שעובד כמו יחידה אחת.</p><div class="tg"><i>מנהלים</i><i>ברמנים</i><i>עובדי תפעול</i></div><figure><img src="img/bn-crew.jpg" alt="צוות בר" loading="lazy"></figure></div></div></li>
-<li data-i="03"><b>03</b><h3>קאש בר ואופן בר</h3><div class="more"><div><p>במודל שמתאים לאירוע שלכם.</p><div class="tg"><i>בר בתשלום</i><i>בר פתוח</i></div><figure><img src="img/n-pos.jpg" alt="קאש בר ואופן בר" loading="lazy"></figure></div></div></li>
-<li data-i="04"><b>04</b><h3>תפריט וקוקטיילים</h3><div class="more"><div><p>תפריט שנבנה לקהל, לשעה ולקצב של האירוע.</p><figure><img src="img/n-pour.jpg" alt="תפריט וקוקטיילים" loading="lazy"></figure></div></div></li>
-<li data-i="05"><b>05</b><h3>הפעלות מותג</h3><div class="more"><div><p>המותג שלכם במרכז הבר.</p><div class="tg"><i>שילוט</i><i>הגשה</i></div><figure><img src="img/con/con06.jpg" alt="הפעלות מותג" loading="lazy"></figure></div></div></li>
-<li data-i="06"><b>06</b><h3>ניהול אירועים</h3><div class="more"><div><p>מנהל שלנו בכל בר, מהפתיחה ועד הסגירה.</p><figure><img src="img/film07.jpg" alt="ניהול אירועים" loading="lazy"></figure></div></div></li>
-</ol>
-<div class="stage"><img src="img/con/con07.jpg" alt=""><img src="img/bn-crew.jpg" alt=""><img src="img/n-pos.jpg" alt=""><img src="img/n-pour.jpg" alt=""><img src="img/con/con06.jpg" alt=""><img src="img/film07.jpg" alt=""><div class="st"><span class="sn">01 / 06</span><span>KICK</span></div></div>
-</section>
+<section class="sv3"><div class="trk">
+<article><img src="img/con/con07.jpg" alt="הקמת ברים" loading="lazy"><b>01</b><div class="tx"><h3>הקמת ברים</h3><p>בכל לוקיישן, מהשטח הריק ועד בר שעובד.</p><div class="tg"><i>תכנון</i><i>בנייה</i><i>קירור</i><i>לוגיסטיקה</i></div></div></article>
+<article><img src="img/bn-crew.jpg" alt="צוות בר" loading="lazy"><b>02</b><div class="tx"><h3>צוות בר</h3><p>צוות שעובד כמו יחידה אחת.</p><div class="tg"><i>מנהלים</i><i>ברמנים</i><i>עובדי תפעול</i></div></div></article>
+<article><img src="img/n-pos.jpg" alt="קאש בר ואופן בר" loading="lazy"><b>03</b><div class="tx"><h3>קאש בר ואופן בר</h3><p>במודל שמתאים לאירוע שלכם.</p><div class="tg"><i>בר בתשלום</i><i>בר פתוח</i></div></div></article>
+<article><img src="img/n-pour.jpg" alt="תפריט וקוקטיילים" loading="lazy"><b>04</b><div class="tx"><h3>תפריט וקוקטיילים</h3><p>תפריט שנבנה לקהל, לשעה ולקצב של האירוע.</p></div></article>
+<article><img src="img/con/con06.jpg" alt="הפעלות מותג" loading="lazy"><b>05</b><div class="tx"><h3>הפעלות מותג</h3><p>המותג שלכם במרכז הבר.</p><div class="tg"><i>שילוט</i><i>הגשה</i></div></div></article>
+<article><img src="img/film07.jpg" alt="ניהול אירועים" loading="lazy"><b>06</b><div class="tx"><h3>ניהול אירועים</h3><p>מנהל שלנו בכל בר, מהפתיחה ועד הסגירה.</p></div></article>
+</div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
 <div class="evt"><small>FOR EVERY EVENT</small><h3>לכל סוגי האירועים.</h3>
 <ul class="types"><li>פסטיבלים</li><li>מסיבות והפקות</li><li>אירועי חברה</li><li>השקות ואירועי מותג</li><li>אירועים פרטיים</li></ul></div>
 <a class="cta" href="tel:+972522752009"><span>צריכים בר לאירוע? דברו איתנו.</span><b>052-275-2009</b></a>
@@ -565,17 +587,15 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{const d=e.target;
 $$('.F .num div').forEach(d=>io.observe(d));
 const io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting&&innerWidth<800)),{threshold:.6});$$('.F .svc article').forEach(a=>io2.observe(a));
 /* what we do: words light up on scroll */
-const wp=$('.F .what p'),KW=['מקימים','מאיישים','ומנהלים'];
+const wp=$('.F .what p'),KW=['מתכננים','מקימים','מנהלים','ומשדרגים'];
 wp.innerHTML=wp.textContent.trim().split(/\s+/).map(w=>'<span'+(KW.includes(w.replace(/[.,]/g,''))?' class="k"':'')+'>'+w+'</span>').join(' ');
 const wsp=$$('span',wp);
 function whatUpd(){const r=wp.getBoundingClientRect();if(!r.height)return;const p=cl((innerHeight*.92-r.top)/(innerHeight*.5+r.height*.6)),n=Math.round(p*wsp.length);wsp.forEach((x,i)=>x.classList.toggle('on',i<n))}
 addEventListener('scroll',whatUpd,{passive:true});addEventListener('resize',whatUpd);whatUpd();
-/* services index */
-const svL=$$('.F .sv2 ol>li'),svI=$$('.F .sv2 .stage img'),svN=$('.F .sv2 .sn');
-function svOn(i){svL.forEach((l,k)=>l.classList.toggle('on',k===i));svI.forEach((m,k)=>m.classList.toggle('on',k===i));svN.textContent=String(i+1).padStart(2,'0')+' / '+String(svL.length).padStart(2,'0')}
-svOn(0);
-const svIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)svOn(svL.indexOf(e.target))}),{rootMargin:'-46% 0px -46% 0px'});
-svL.forEach((l,i)=>{svIO.observe(l);if(matchMedia('(hover:hover)').matches)l.addEventListener('mouseenter',()=>svOn(i))});
+/* services cards */
+const svA=$$('.F .sv3 article'),svD=$$('.F .sv3 .dots i'),svT=$('.F .sv3 .trk');
+const svIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');svIO.unobserve(e.target)}}),{threshold:.15});svA.forEach(a=>svIO.observe(a));
+const svDO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)svD.forEach((d,x)=>d.classList.toggle('on',x===svA.indexOf(e.target)))}),{root:svT,threshold:.6});svA.forEach(a=>svDO.observe(a));svD[0].classList.add('on');
 $$('.F .num div').forEach(d=>{d.onmouseenter=()=>d.classList.add('hot');d.onmouseleave=()=>d.classList.remove('hot')});
 /* switch */
 function show(c){if(!document.getElementById(c))c='rave';cur=c;
