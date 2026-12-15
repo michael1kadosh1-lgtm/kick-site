@@ -420,6 +420,40 @@ body.lock .F .wa{display:none}
 .mnu .wz{padding-bottom:110px}
 @media(max-width:560px){.mnu .ask{font-size:13px;padding:10px 14px}.mnu header span{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.R .mq div,.F .tape div,.R .s1 .cap span{animation:none}}
+
+/* hero v2: video card opens to full screen, glass logo flies past the viewer */
+.F .hero{height:auto;overflow:visible;background:var(--bg)}.F .hero::after{display:none}
+.F .hero .pin{position:relative;height:230vh;overflow:visible;transform:none;rotate:none;margin:0;padding:0;background:none;box-shadow:none;width:auto}
+.F .hero .stk{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.F .hero .card{position:absolute;inset:0;overflow:hidden;background:#000;clip-path:inset(var(--iy,13%) var(--ix,9%) round var(--r,28px));will-change:clip-path}
+.F .hero .card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--vs,1.12));will-change:transform}
+.F .hero .card::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.05),rgba(0,0,0,.5));opacity:var(--sh,1)}
+.F .hero .glass{pointer-events:none}
+.F .hero .glass img{animation:none;transform:scale(var(--gs,1));opacity:var(--go,1);filter:drop-shadow(0 30px 50px rgba(0,0,0,.45)) brightness(1.15) blur(var(--gb,0px));transform-origin:50% 54%}
+.F .hero .glass .fl{animation:flo 6s ease-in-out infinite}
+.F .hero .cap{opacity:var(--co,1)}
+.F .hero .cap.end{opacity:var(--eo,0);inset:auto 0 0 0}
+@media(max-width:699px){.F .hero .card{clip-path:inset(var(--iy,16%) var(--ix,7%) round var(--r,22px))}}
+@media(prefers-reduced-motion:reduce){.F .hero .pin{height:100vh;height:100svh}.F .hero .card{clip-path:none}.F .hero .glass .fl{animation:none}}
+
+/* event types v2: chips swap a big photo */
+.F .evt .stg{position:relative;margin-top:clamp(18px,2.4vw,32px);aspect-ratio:16/7;border-radius:22px;overflow:hidden;background:#111}
+.F .evt .stg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .8s ease,transform 5s ease}
+.F .evt .stg img.on{opacity:1;transform:scale(1)}
+.F .evt .stg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 45%)}
+.F .evt .stg b{position:absolute;z-index:2;inset:auto clamp(16px,2.4vw,34px) clamp(14px,2vw,26px) auto;color:#fff;font:900 clamp(26px,4vw,64px)/1 'Heebo';letter-spacing:-.03em}
+.F .evt .stg i{position:absolute;z-index:2;left:clamp(16px,2.4vw,34px);bottom:clamp(16px,2vw,28px);color:#fff;font:400 12px 'Share Tech Mono';letter-spacing:.2em;font-style:normal;direction:ltr}
+.F .evt .types li{cursor:pointer;user-select:none}
+.F .evt .types li.on{background:var(--a);border-color:var(--a);color:#fff}
+@media(max-width:699px){.F .evt .stg{aspect-ratio:4/5;border-radius:18px}}
+/* logo wall v2: cells light up */
+.F .wall:not(.k) .lg i{cursor:default;overflow:hidden}
+.F .wall:not(.k) .lg i::before{content:"";position:absolute;inset:0;background:var(--a);opacity:0;transition:opacity .35s}
+.F .wall:not(.k) .lg img{transition:filter .35s,transform .35s}
+.F .wall:not(.k) .lg i.lit::before,.F .wall:not(.k) .lg i:hover::before{opacity:1;animation:flsh .5s ease-out}
+.F .wall:not(.k) .lg i.lit img,.F .wall:not(.k) .lg i:hover img{filter:brightness(0) invert(1);transform:scale(1.07)}
+.F .wall:not(.k) .lg i:hover{background:transparent}
+@keyframes flsh{0%{filter:brightness(2.2)}100%{filter:none}}
 #sw{display:none}
 </style>
 </head>
@@ -524,10 +558,12 @@ body.lock .F .wa{display:none}
 <div class="top"><img src="img/logo-cream.svg" alt="KICK"><nav><button type="button" data-p="svc">שירותים</button><button type="button" data-p="mnu">מחשבון כמויות</button><button type="button" data-p="evp">אירועים</button><button type="button" data-p="gal">גלריה</button></nav><a href="tel:+972522752009">052-275-2009</a></div>
 
 <a class="wa" href="https://wa.me/972522752009?text=%D7%94%D7%99%D7%99%20KICK%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%90%D7%99%D7%A8%D7%95%D7%A2%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%20%D7%94%D7%91%D7%A8%20%D7%A9%D7%9C%D7%9B%D7%9D." target="_blank" rel="noopener" aria-label="וואטסאפ"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.500 1.700 6.400L3 29l6.800-1.700c1.900 1 4 1.600 6.200 1.600 7.200 0 13-5.800 13-13S23.200 3 16 3zm0 23.600c-2 0-3.900-.5-5.600-1.500l-.4-.2-4 1 1.100-3.900-.3-.4c-1.100-1.700-1.600-3.700-1.600-5.600C5.200 10 10 5.200 16 5.200S26.800 10 26.800 16 22 26.600 16 26.600zm5.900-7.900c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.2-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.100-.7l.5-.6c.2-.2.200-.3.300-.5.100-.2.100-.4 0-.6-.1-.2-.7-1.800-1-2.400-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400-.3.300-1.100 1.100-1.100 2.700s1.200 3.100 1.300 3.300c.2.200 2.300 3.500 5.600 4.900.8.300 1.400.5 1.900.7.800.200 1.500.200 2 .100.600-.1 1.900-.8 2.200-1.500.3-.800.3-1.400.2-1.500-.1-.2-.3-.3-.6-.4z"/></svg><span>דברו איתנו</span></a>
-<section class="hero"><video src="vid/promo.mp4" poster="img/promo-poster.jpg" muted loop playsinline autoplay></video>
-<div class="glass"><img src="img/mat/glass-logo.png" alt="KICK"></div>
+<section class="hero"><div class="pin"><div class="stk">
+<div class="card"><video src="vid/promo.mp4" poster="img/promo-poster.jpg" muted loop playsinline autoplay></video></div>
+<div class="glass"><div class="fl"><img src="img/mat/glass-logo.png" alt="KICK"></div></div>
 <div class="cap"><span>MORE THAN A BAR</span><span>SCROLL ↓</span></div>
-</section>
+<div class="cap end"><span>KICK ✱ BAR SERVICES</span><span>ISRAEL</span></div>
+</div></div></section>
 
 <div class="tape"><div></div></div>
 
@@ -543,7 +579,7 @@ body.lock .F .wa{display:none}
 <article><img src="img/film07.jpg" alt="ניהול אירועים" loading="lazy"><b>06</b><div class="tx"><h3>ניהול אירועים</h3><p>מנהל שלנו בכל בר, מהפתיחה ועד הסגירה.</p></div></article>
 </div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
 <div class="evt"><small>FOR EVERY EVENT</small><h3>לכל סוגי האירועים.</h3>
-<ul class="types"><li>פסטיבלים</li><li>מסיבות והפקות</li><li>אירועי חברה</li><li>השקות ואירועי מותג</li><li>אירועים פרטיים</li></ul></div>
+<ul class="types"><li data-i="con/con03">פסטיבלים</li><li data-i="inc-lasers">מסיבות והפקות</li><li data-i="n-pour">אירועי חברה</li><li data-i="n-ciroc">השקות ואירועי מותג</li><li data-i="n-red">אירועים פרטיים</li></ul><div class="stg"><b></b><i>KICK ✱ 01 / 05</i></div></div>
 <div class="mb" id="mb"><div><small>QUANTITY CALCULATOR</small><h3>מחשבון כמויות אלכוהול לאירוע.</h3><p>עונים על כמה שאלות קצרות ומקבלים רשימת כמויות מומלצת לאירוע שלכם, במשלוח עד אליכם.</p></div><button type="button">לחישוב הכמויות ←</button></div>
 <a class="cta" href="tel:+972522752009"><span>צריכים בר לאירוע? דברו איתנו.</span><b>052-275-2009</b></a>
 
@@ -756,6 +792,25 @@ const svA=$$('.F .sv3 article'),svD=$$('.F .sv3 .dots i'),svT=$('.F .sv3 .trk');
 const svIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');svIO.unobserve(e.target)}}),{threshold:.15});svA.forEach(a=>svIO.observe(a));
 const svDO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)svD.forEach((d,x)=>d.classList.toggle('on',x===svA.indexOf(e.target)))}),{root:svT,threshold:.6});svA.forEach(a=>svDO.observe(a));svD[0].classList.add('on');
 $$('.F .num div').forEach(d=>{d.onmouseenter=()=>d.classList.add('hot');d.onmouseleave=()=>d.classList.remove('hot')});
+/* hero v2 scroll */
+{const hp=$('.F .hero .pin'),hs=$('.F .hero .stk'),ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let hq=false;
+ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function heroUpd(){hq=false;if(rm)return;const r=hp.getBoundingClientRect(),h=hp.offsetHeight-innerHeight;if(r.bottom<0||r.top>innerHeight)return;const p=cl(-r.top/h);
+  const o=ez(cl(p/.55)),g=cl((p-.08)/.6),mob=innerWidth<700;
+  hs.style.setProperty('--iy',((mob?16:13)*(1-o)).toFixed(2)+'%');hs.style.setProperty('--ix',((mob?7:9)*(1-o)).toFixed(2)+'%');hs.style.setProperty('--r',(28*(1-o)).toFixed(1)+'px');
+  hs.style.setProperty('--vs',(1.12-.12*o).toFixed(3));hs.style.setProperty('--sh',(1-.55*o).toFixed(3));
+  hs.style.setProperty('--gs',(1+Math.pow(g,2.6)*14).toFixed(3));hs.style.setProperty('--go',(1-cl((g-.45)/.4)).toFixed(3));hs.style.setProperty('--gb',(cl((g-.4)/.5)*8).toFixed(1)+'px');
+  hs.style.setProperty('--co',(1-cl(p/.15)).toFixed(3));hs.style.setProperty('--eo',cl((p-.78)/.15).toFixed(3))}
+ addEventListener('scroll',()=>{if(!hq){hq=true;requestAnimationFrame(heroUpd)}},{passive:true});addEventListener('resize',heroUpd);heroUpd()}
+/* event types stage + logo wall lights */
+{const ul=$('.F .evt .types'),st=$('.F .evt .stg'),li=$$('li',ul);let k=0,auto=null,user=false;
+ st.insertAdjacentHTML('afterbegin',li.map(l=>'<img src="img/'+l.dataset.i+'.jpg" alt="" loading="lazy">').join(''));const ims=$$('img',st);
+ const go=i=>{k=i;li.forEach((l,x)=>l.classList.toggle('on',x===i));ims.forEach((m,x)=>m.classList.toggle('on',x===i));$('b',st).textContent=li[i].textContent;$('i',st).textContent='KICK ✱ '+String(i+1).padStart(2,'0')+' / '+String(li.length).padStart(2,'0')};
+ li.forEach((l,i)=>l.onclick=()=>{user=true;clearInterval(auto);go(i)});go(0);
+ new IntersectionObserver(es=>es.forEach(e=>{clearInterval(auto);if(e.isIntersecting&&!user)auto=setInterval(()=>go((k+1)%li.length),3200)}),{threshold:.4}).observe(st);
+ const cells=()=>$$('.F .wall:not(.k) .lg i');let lit=false;
+ new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||lit)return;lit=true;const c=cells();c.forEach((x,i)=>{setTimeout(()=>x.classList.add('lit'),i*140);setTimeout(()=>x.classList.remove('lit'),i*140+650)})}),{threshold:.35}).observe($('.F .wall:not(.k) .lg'));
+ $('.F .wall:not(.k) .lg').addEventListener('click',e=>{const c=e.target.closest('i');if(!c)return;c.classList.add('lit');setTimeout(()=>c.classList.remove('lit'),900)})}
 /* visit counter: no cookies, no personal data; events go to /t on the live site only */
 const TK=(()=>{const h=location.hostname,on=/^https?:$/.test(location.protocol)&&h&&!/claude|localhost|127\.0\.0\.1/.test(h);let me=false;try{me=localStorage.getItem('kick_me')==='1'}catch(e){}
  const send=(e,l)=>{if(!on||me)return;try{const d=JSON.stringify({e,l:l||''});if(!(navigator.sendBeacon&&navigator.sendBeacon('/t',d)))fetch('/t',{method:'POST',body:d,keepalive:true}).catch(()=>{})}catch(x){}};
