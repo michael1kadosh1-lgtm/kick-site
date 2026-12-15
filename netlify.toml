@@ -1,4 +1,4 @@
 [build]
-  publish = "."
+  publish = "site"
 
-# publish directory is the repo root
+# site/ holds the static site; netlify/functions holds the visit counter

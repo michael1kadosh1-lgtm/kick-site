@@ -756,6 +756,17 @@ const svA=$$('.F .sv3 article'),svD=$$('.F .sv3 .dots i'),svT=$('.F .sv3 .trk');
 const svIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');svIO.unobserve(e.target)}}),{threshold:.15});svA.forEach(a=>svIO.observe(a));
 const svDO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)svD.forEach((d,x)=>d.classList.toggle('on',x===svA.indexOf(e.target)))}),{root:svT,threshold:.6});svA.forEach(a=>svDO.observe(a));svD[0].classList.add('on');
 $$('.F .num div').forEach(d=>{d.onmouseenter=()=>d.classList.add('hot');d.onmouseleave=()=>d.classList.remove('hot')});
+/* visit counter: no cookies, no personal data; events go to /t on the live site only */
+const TK=(()=>{const h=location.hostname,on=/^https?:$/.test(location.protocol)&&h&&!/claude|localhost|127\.0\.0\.1/.test(h);let me=false;try{me=localStorage.getItem('kick_me')==='1'}catch(e){}
+ const send=(e,l)=>{if(!on||me)return;try{const d=JSON.stringify({e,l:l||''});if(!(navigator.sendBeacon&&navigator.sendBeacon('/t',d)))fetch('/t',{method:'POST',body:d,keepalive:true}).catch(()=>{})}catch(x){}};
+ try{if(!sessionStorage.getItem('kick_v')){sessionStorage.setItem('kick_v','1');let r='direct';try{if(document.referrer){const u=new URL(document.referrer);if(u.hostname!==h)r=u.hostname.replace(/^www\./,'')}}catch(x){}
+  const tag=(new URLSearchParams(location.search).get('s')||'').replace(/[^\p{L}\p{N}_-]/gu,'').slice(0,24);let nw=true;try{nw=!localStorage.getItem('kick_seen');localStorage.setItem('kick_seen','1')}catch(x){}
+  send('visit',r);send('device',innerWidth<700?'mobile':'desktop');send('who',nw?'new':'back');if(tag)send('tag',tag)}}catch(x){send('visit','direct')}
+ return send})();
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const u=a.getAttribute('href');
+ if(u.includes('wa.me'))TK('wa',a.classList.contains('wa')?'float':a.classList.contains('ask')?'calc-ask':a.closest('#mnu')?'calc-result':'page');
+ else if(u.startsWith('tel:'))TK('tel');else if(u.includes('instagram.com'))TK('ig')},true);
+{const g=gOpen,ev=eOpen,m=mOpen,r=mRes;gOpen=function(){TK('open','gallery');return g.apply(this,arguments)};eOpen=function(){TK('open','events');return ev.apply(this,arguments)};mOpen=function(){TK('calc','open');return m.apply(this,arguments)};mRes=function(){mRead();TK('calc','done');TK('calc-type',mA.type||'');return r.apply(this,arguments)}}
 /* switch */
 function show(c){if(!document.getElementById(c))c='rave';cur=c;
  $$('.cx').forEach(x=>x.classList.toggle('on',x.id===c));
