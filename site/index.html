@@ -634,8 +634,8 @@ $$('.F .lg').forEach(g=>g.innerHTML=L[g.dataset.l].map(n=>'<i>'+im(n,g.dataset.l
 const say=$('.R .say');say.innerHTML=say.textContent.trim().split(/\s+/).map(w=>'<i'+(/\d/.test(w)?' class="n"':'')+'>'+w+'</i>').join(' ');
 const words=$$('i',say);
 /* flash: tape + tunnel cards */
-const tp=['MORE THAN A BAR','FESTIVALS','12,000 GUESTS','210M OF BAR','110 CREW','48 HOURS','KINNERET'];
-$('.F .tape div').innerHTML=[...tp,...tp].map(t=>'<span>'+t+' ✱</span>').join('');
+const tp=['6 YEARS OF EXPERIENCE','700+ EVENTS','300+ CREW MEMBERS','WEDDINGS','FESTIVALS','NIGHTLIFE','CORPORATE EVENTS','PRIVATE EVENTS','BRAND ACTIVATIONS'];
+$('.F .tape div').innerHTML=[...tp,...tp].map(t=>'<span>'+t+' ✳</span>').join('');
 const FP=['film04','con/con03','n-djs','night001','film06','n-red','con/con04','film01','night016','n-xl','film09','inc-lasers','film12','con/con02','n-moksha','night005','film15','n-ciroc','promo007','con/con05','film08','pro-teal'];
 const sp=$('.F .fx .sp'),GAP=520;
 sp.innerHTML=FP.map((f,i)=>'<div class="card"><img src="img/'+f+'.jpg" alt=""><i></i><s>KE·'+String(i+1).padStart(3,'0')+' </s></div>').join('');
