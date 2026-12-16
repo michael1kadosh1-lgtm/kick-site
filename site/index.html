@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://kick-morethanbar.netlify.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@300;400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Heebo:wght@300;400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -477,6 +477,16 @@ body.lock .F .wa{display:none}
 .F .sv3 .tx{padding:clamp(18px,2.2vw,32px)}
 .F .wpl{position:relative}.F .wpl::before{content:"";display:block;width:64px;height:2px;background:var(--a);margin:0 0 clamp(18px,2.4vw,30px) auto}
 @media(max-width:699px){.F .wpl p{font-size:17vw;line-height:.92}.F .wpl p span{display:block}.F .wpl br{display:none}.mnu header span{display:none}}
+
+.F .tape .ast{display:inline-block;width:.42em;height:.42em;vertical-align:.12em;margin-inline-start:.18em}
+
+/* same look on phone and desktop */
+.F .top{mix-blend-mode:normal;background:rgba(243,240,232,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(11,11,11,.08)}
+.F .top img{filter:brightness(0)}.F .top a{background:#0B0B0B;color:#fff}.F .top nav button{color:#0B0B0B}.F .top nav button:hover{border-color:#0B0B0B}.F .top{padding-top:11px;padding-bottom:11px}
+@media(max-width:800px){
+.F .num{grid-template-columns:1fr 1fr}.F .num div{min-height:0;gap:12px;padding:22px 16px 20px}.F .num div:nth-child(odd){border-inline-end:2px solid #0B0B0B}
+.F .num b{font-size:16vw}.F .num h3{font-size:19px}.F .num p{font-size:13.5px;line-height:1.45}
+}
 #sw{display:none}
 </style>
 </head>
@@ -488,7 +498,7 @@ body.lock .F .wa{display:none}
 <div class="top"><img src="img/logo-cream.svg" alt="KICK"><a href="tel:+972522752009">052-275-2009</a></div>
 
 <section class="s1" data-s="zoom"><div class="pin">
-<video src="vid/aerial.mp4" poster="img/aerial-poster.jpg" muted loop playsinline autoplay></video>
+<video data-src="vid/aerial.mp4" poster="img/aerial-poster.jpg" muted loop playsinline preload="none" class="lzv"></video>
 <div class="mask"><img src="img/logo-cream.svg" alt="KICK"></div>
 <div class="cap"><h1>חברת שירותי הבר <em>הגדולה והמובילה</em> בישראל.</h1><span>SCROLL ↓</span></div>
 </div></section>
@@ -496,10 +506,10 @@ body.lock .F .wa{display:none}
 <section class="s2" data-s="say"><div class="pin"><p class="say">אנחנו מקימים ומפעילים את הברים הגדולים בישראל. 10,000 אורחים באירוע אחד. 150 מטר של בר. 120 אנשי צוות במשמרת. 48 שעות ברצף. בלי תור.</p></div></section>
 
 <section class="s3" data-s="hz"><div class="pin"><div class="trk">
-<div class="pan"><div class="ph"><img src="img/inc-lasers.jpg" alt=""></div><small>01 / SCALE</small><div class="t"><b>10K</b><h3>אורחים באירוע אחד</h3><p>בר שעומד בקצב של עשרת אלפים אנשים, בלי תורים ובלי פשרות.</p></div></div>
-<div class="pan"><div class="ph"><img src="img/inc-sunset.jpg" alt=""></div><small>02 / BUILD</small><div class="t"><b>150M</b><h3>מטר של תשתית בר</h3><p>מתכננים, בונים ומפעילים בשטח פתוח, מהמקררים ועד הקופות.</p></div></div>
-<div class="pan"><div class="ph"><img src="img/n-pos.jpg" alt=""></div><small>03 / CREW</small><div class="t"><b>120</b><h3>אנשי צוות במשמרת</h3><p>ברמנים, בארבקים ומנהלים שעובדים כמו יחידה אחת.</p></div></div>
-<div class="pan"><div class="ph"><img src="img/inc-night.jpg" alt=""></div><small>04 / STAMINA</small><div class="t"><b>48H</b><h3>שעות שירות רצופות</h3><p>משקיעה ועד זריחה ושוב, באותה רמה.</p></div></div>
+<div class="pan"><div class="ph"><img loading="lazy" decoding="async" src="img/inc-lasers.jpg" alt=""></div><small>01 / SCALE</small><div class="t"><b>10K</b><h3>אורחים באירוע אחד</h3><p>בר שעומד בקצב של עשרת אלפים אנשים, בלי תורים ובלי פשרות.</p></div></div>
+<div class="pan"><div class="ph"><img loading="lazy" decoding="async" src="img/inc-sunset.jpg" alt=""></div><small>02 / BUILD</small><div class="t"><b>150M</b><h3>מטר של תשתית בר</h3><p>מתכננים, בונים ומפעילים בשטח פתוח, מהמקררים ועד הקופות.</p></div></div>
+<div class="pan"><div class="ph"><img loading="lazy" decoding="async" src="img/n-pos.jpg" alt=""></div><small>03 / CREW</small><div class="t"><b>120</b><h3>אנשי צוות במשמרת</h3><p>ברמנים, בארבקים ומנהלים שעובדים כמו יחידה אחת.</p></div></div>
+<div class="pan"><div class="ph"><img loading="lazy" decoding="async" src="img/inc-night.jpg" alt=""></div><small>04 / STAMINA</small><div class="t"><b>48H</b><h3>שעות שירות רצופות</h3><p>משקיעה ועד זריחה ושוב, באותה רמה.</p></div></div>
 </div></div></section>
 
 <section class="lgs">
@@ -510,36 +520,36 @@ body.lock .F .wa{display:none}
 <div class="mq rev" data-l="brand"><div></div></div>
 </section>
 
-<section class="cs"><div class="ph"><img src="img/aerial.jpg" alt=""></div><div class="in"><small>CASE 01 · KINNERET</small><h2>MAKE SENSE</h2><ul><li><b>10,000</b> אורחים</li><li><b>48</b> שעות</li><li><b>4</b> ברים</li><li><b>120</b> אנשי צוות</li><li><b>150</b> מטר בר</li></ul></div></section>
-<section class="cs"><div class="ph"><img src="img/inc-sunset2.jpg" alt=""></div><div class="in"><small>CASE 02 · KINNERET · 01.10</small><h2>INCOGNITO</h2><ul><li><b>4</b> ברים</li><li><b>47</b> ברמנים</li><li><b>5</b> מנהלים</li><li><b>15</b> שולחנות</li><li><b>543</b> בקבוקים</li></ul></div></section>
+<section class="cs"><div class="ph"><img loading="lazy" decoding="async" src="img/aerial.jpg" alt=""></div><div class="in"><small>CASE 01 · KINNERET</small><h2>MAKE SENSE</h2><ul><li><b>10,000</b> אורחים</li><li><b>48</b> שעות</li><li><b>4</b> ברים</li><li><b>120</b> אנשי צוות</li><li><b>150</b> מטר בר</li></ul></div></section>
+<section class="cs"><div class="ph"><img loading="lazy" decoding="async" src="img/inc-sunset2.jpg" alt=""></div><div class="in"><small>CASE 02 · KINNERET · 01.10</small><h2>INCOGNITO</h2><ul><li><b>4</b> ברים</li><li><b>47</b> ברמנים</li><li><b>5</b> מנהלים</li><li><b>15</b> שולחנות</li><li><b>543</b> בקבוקים</li></ul></div></section>
 
 <section class="end"><p>האירוע הבא שלכם מתחיל כאן.</p><a class="tel" href="tel:+972522752009">052-275-2009</a><a class="ig" href="https://www.instagram.com/kick_morethanbar">@KICK_MORETHANBAR</a></section>
 </div>
 
 <!-- ================= EVENTS PAGE ================= -->
 <div class="evp" id="evp" aria-hidden="true">
-<header><button class="bk" type="button">→ חזרה לאתר</button><img src="img/logo-cream.svg" alt="KICK"><span class="en">EVENTS / 03</span></header>
+<header><button class="bk" type="button">→ חזרה לאתר</button><img data-src="img/logo-cream.svg" alt="KICK"><span class="en">EVENTS / 03</span></header>
 <div class="eh"><p class="en">WE WERE THERE</p><h1>האירועים שלנו.</h1></div>
 
 <article class="ev">
 <div class="tx"><b class="en">01</b><h2>48 שעות על הכינרת</h2><small class="en">KINNERET · 48H</small>
 <p>הפרויקט הגדול ביותר שלנו עד היום. 12,000 אנשים, 48 שעות ברצף על שפת הכינרת, 210 מטר של ברים ו-110 עובדים. ההקמות לקחו מספר ימים.</p>
 <ul><li><b>12,000</b> אנשים</li><li><b>48</b> שעות</li><li><b>210</b> מטר ברים</li><li><b>110</b> עובדים</li></ul></div>
-<div class="car"><div class="trk w"><img src="img/con/con03.jpg" alt="" loading="lazy"><img src="img/con/con04.jpg" alt="" loading="lazy"><img src="img/con/con01.jpg" alt="" loading="lazy"><img src="img/con/con02.jpg" alt="" loading="lazy"><img src="img/con/con05.jpg" alt="" loading="lazy"><img src="img/con/con07.jpg" alt="" loading="lazy"></div><button class="pv" type="button" aria-label="הקודם">‹</button><button class="nx" type="button" aria-label="הבא">›</button></div>
+<div class="car"><div class="trk w"><img data-src="img/con/con03.jpg" alt="" loading="lazy"><img data-src="img/con/con04.jpg" alt="" loading="lazy"><img data-src="img/con/con01.jpg" alt="" loading="lazy"><img data-src="img/con/con02.jpg" alt="" loading="lazy"><img data-src="img/con/con05.jpg" alt="" loading="lazy"><img data-src="img/con/con07.jpg" alt="" loading="lazy"></div><button class="pv" type="button" aria-label="הקודם">‹</button><button class="nx" type="button" aria-label="הבא">›</button></div>
 </article>
 
 <article class="ev">
 <div class="tx"><b class="en">02</b><h2 class="en">INCOGNITO</h2><small class="en">KINNERET · 01.10</small>
 <p>ערב אחד על שפת הכינרת, מהשקיעה ועד עמוק לתוך הלילה. הקמנו 4 ברים ו-15 שולחנות, עם צוות של 47 ברמנים ו-5 מנהלים, ומזגנו 543 בקבוקים.</p>
 <ul><li><b>4</b> ברים</li><li><b>47</b> ברמנים</li><li><b>5</b> מנהלים</li><li><b>15</b> שולחנות</li><li><b>543</b> בקבוקים</li></ul></div>
-<div class="car"><div class="trk"><img src="img/inc/inc01.jpg" alt="" loading="lazy"><img src="img/inc/inc02.jpg" alt="" loading="lazy"><img src="img/inc/inc03.jpg" alt="" loading="lazy"><img src="img/inc/inc04.jpg" alt="" loading="lazy"><img src="img/inc/inc05.jpg" alt="" loading="lazy"></div><button class="pv" type="button" aria-label="הקודם">‹</button><button class="nx" type="button" aria-label="הבא">›</button></div>
+<div class="car"><div class="trk"><img data-src="img/inc/inc01.jpg" alt="" loading="lazy"><img data-src="img/inc/inc02.jpg" alt="" loading="lazy"><img data-src="img/inc/inc03.jpg" alt="" loading="lazy"><img data-src="img/inc/inc04.jpg" alt="" loading="lazy"><img data-src="img/inc/inc05.jpg" alt="" loading="lazy"></div><button class="pv" type="button" aria-label="הקודם">‹</button><button class="nx" type="button" aria-label="הבא">›</button></div>
 </article>
 
 <article class="ev">
 <div class="tx"><b class="en">03</b><h2 class="en">MAKE SENSE</h2><small class="en">KINNERET · 48H</small>
 <p>פסטיבל של 48 שעות על שפת הכינרת. 4 ברים, 150 מטר של בר ו-120 אנשי צוות שהחזיקו את הקצב ל-10,000 אנשים.</p>
 <ul><li><b>10,000</b> אנשים</li><li><b>48</b> שעות</li><li><b>4</b> ברים</li><li><b>150</b> מטר בר</li><li><b>120</b> אנשי צוות</li></ul></div>
-<div class="car"><div class="trk"><img src="img/ms/ms3115.jpg" alt="" loading="lazy"><img src="img/ms/ms3116f.jpg" alt="" loading="lazy"><img src="img/ms/ms3117f.jpg" alt="" loading="lazy"><img src="img/ms/ms3118f.jpg" alt="" loading="lazy"><img src="img/ms/ms3119f.jpg" alt="" loading="lazy"><img src="img/ms/ms3120f.jpg" alt="" loading="lazy"><img src="img/ms/ms3121.jpg" alt="" loading="lazy"></div><button class="pv" type="button" aria-label="הקודם">‹</button><button class="nx" type="button" aria-label="הבא">›</button></div>
+<div class="car"><div class="trk"><img data-src="img/ms/ms3115.jpg" alt="" loading="lazy"><img data-src="img/ms/ms3116f.jpg" alt="" loading="lazy"><img data-src="img/ms/ms3117f.jpg" alt="" loading="lazy"><img data-src="img/ms/ms3118f.jpg" alt="" loading="lazy"><img data-src="img/ms/ms3119f.jpg" alt="" loading="lazy"><img data-src="img/ms/ms3120f.jpg" alt="" loading="lazy"><img data-src="img/ms/ms3121.jpg" alt="" loading="lazy"></div><button class="pv" type="button" aria-label="הקודם">‹</button><button class="nx" type="button" aria-label="הבא">›</button></div>
 </article>
 
 <div class="ec"><p>רוצים שהאירוע שלכם יהיה הבא ברשימה?</p><a href="tel:+972522752009" class="en">052-275-2009</a></div>
@@ -571,11 +581,11 @@ body.lock .F .wa{display:none}
 
 <!-- ================= GALLERY PAGE ================= -->
 <div class="gal" id="gal" aria-hidden="true">
-<header><button class="bk" type="button">→ חזרה לאתר</button><img src="img/logo-cream.svg" alt="KICK"><span class="gc en">000</span></header>
+<header><button class="bk" type="button">→ חזרה לאתר</button><img data-src="img/logo-cream.svg" alt="KICK"><span class="gc en">000</span></header>
 <div class="gh"><p class="en">WELCOME TO</p><h1 class="en">THE KICK EFFECT</h1></div>
 <nav class="gf"><button data-f="all" class="on">הכל</button><button data-f="fest">פסטיבלים</button><button data-f="ppl">אנשים</button><button data-f="bar">הבר</button><button data-f="brand">מותגים</button></nav>
 <div class="gg"></div>
-<div class="lb"><button class="x" type="button" aria-label="סגירה">✕</button><button class="pv" type="button" aria-label="הקודם">‹</button><img alt=""><button class="nx" type="button" aria-label="הבא">›</button><span class="n en"></span></div>
+<div class="lb"><button class="x" type="button" aria-label="סגירה">✕</button><button class="pv" type="button" aria-label="הקודם">‹</button><img loading="lazy" decoding="async" alt=""><button class="nx" type="button" aria-label="הבא">›</button><span class="n en"></span></div>
 </div>
 
 <!-- ================= FLASH ================= -->
@@ -584,7 +594,7 @@ body.lock .F .wa{display:none}
 
 <a class="wa" href="https://wa.me/972522752009?text=%D7%94%D7%99%D7%99%20KICK%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%90%D7%99%D7%A8%D7%95%D7%A2%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%20%D7%94%D7%91%D7%A8%20%D7%A9%D7%9C%D7%9B%D7%9D." target="_blank" rel="noopener" aria-label="וואטסאפ"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.500 1.700 6.400L3 29l6.800-1.700c1.900 1 4 1.600 6.200 1.600 7.200 0 13-5.800 13-13S23.200 3 16 3zm0 23.600c-2 0-3.900-.5-5.600-1.500l-.4-.2-4 1 1.100-3.900-.3-.4c-1.100-1.700-1.600-3.700-1.600-5.600C5.200 10 10 5.200 16 5.200S26.800 10 26.800 16 22 26.600 16 26.600zm5.900-7.900c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.2-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.100-.7l.5-.6c.2-.2.200-.3.300-.5.100-.2.100-.4 0-.6-.1-.2-.7-1.800-1-2.400-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400-.3.300-1.100 1.100-1.100 2.700s1.200 3.100 1.300 3.300c.2.200 2.300 3.500 5.600 4.900.8.300 1.400.5 1.900.7.800.200 1.500.200 2 .100.600-.1 1.900-.8 2.200-1.500.3-.800.3-1.400.2-1.500-.1-.2-.3-.3-.6-.4z"/></svg><span>דברו איתנו</span></a>
 <section class="hero"><div class="pin"><div class="stk">
-<div class="card"><video src="vid/promo.mp4" poster="img/promo-poster.jpg" muted loop playsinline autoplay></video></div>
+<div class="card"><video id="hv" data-src="vid/promo.mp4" data-m="vid/promo-m.mp4" poster="img/promo-poster.jpg" muted loop playsinline autoplay preload="auto"></video><script>(function(v){v.src=innerWidth<700?v.dataset.m:v.dataset.src})(document.getElementById("hv"))</script></div>
 <div class="glass"><div class="fl"><img src="img/mat/glass-logo.png" alt="KICK"></div></div>
 <div class="cap"><span>MORE THAN A BAR</span><span>SCROLL ↓</span></div>
 <div class="cap end"><span>KICK ✱ BAR SERVICES</span><span>ISRAEL</span></div>
@@ -612,10 +622,10 @@ body.lock .F .wa{display:none}
 
 <div class="sech proj"><h2>הפרויקט הענק האחרון שביצענו.</h2><span>48 שעות על שפת הכינרת.<br>הקמות שלקחו מספר ימים.</span></div>
 <section class="num">
-<div><img src="img/con/con03.jpg" alt=""><b data-n="12000">12,000</b><span><h3>אנשים</h3><p>באירוע אחד, על שפת הכינרת.</p></span></div>
-<div><img src="img/con/con02.jpg" alt=""><b data-n="210" data-u="M">210M</b><span><h3>מטר ברים</h3><p>הקמות שלקחו מספר ימים.</p></span></div>
-<div><img src="img/con/con07.jpg" alt=""><b data-n="110">110</b><span><h3>עובדים</h3><p>צוות אחד, לאורך כל האירוע.</p></span></div>
-<div><img src="img/con/con01.jpg" alt=""><b data-n="48" data-u="H">48H</b><span><h3>שעות ברצף</h3><p>בר פעיל מתחילת האירוע ועד סופו.</p></span></div>
+<div><img loading="lazy" decoding="async" src="img/con/con03.jpg" alt=""><b data-n="12000">12,000</b><span><h3>אנשים</h3><p>באירוע אחד, על שפת הכינרת.</p></span></div>
+<div><img loading="lazy" decoding="async" src="img/con/con02.jpg" alt=""><b data-n="210" data-u="M">210M</b><span><h3>מטר ברים</h3><p>הקמות שלקחו מספר ימים.</p></span></div>
+<div><img loading="lazy" decoding="async" src="img/con/con07.jpg" alt=""><b data-n="110">110</b><span><h3>עובדים</h3><p>צוות אחד, לאורך כל האירוע.</p></span></div>
+<div><img loading="lazy" decoding="async" src="img/con/con01.jpg" alt=""><b data-n="48" data-u="H">48H</b><span><h3>שעות ברצף</h3><p>בר פעיל מתחילת האירוע ועד סופו.</p></span></div>
 </section>
 
 
@@ -637,7 +647,7 @@ body.lock .F .wa{display:none}
 </section>
 
 <footer class="ft">
-<video src="vid/aerial.mp4" poster="img/aerial-poster.jpg" muted loop playsinline autoplay></video>
+<video data-src="vid/aerial.mp4" poster="img/aerial-poster.jpg" muted loop playsinline preload="none" class="lzv"></video>
 <div class="in">
 <p class="k en">NEXT ONE IS YOURS</p>
 <h2>האירוע הבא שלכם<br><em>מתחיל בשיחה אחת.</em></h2>
@@ -661,10 +671,10 @@ const say=$('.R .say');say.innerHTML=say.textContent.trim().split(/\s+/).map(w=>
 const words=$$('i',say);
 /* flash: tape + tunnel cards */
 const tp=['6 YEARS OF EXPERIENCE','700+ EVENTS','300+ CREW MEMBERS','WEDDINGS','FESTIVALS','NIGHTLIFE','CORPORATE EVENTS','PRIVATE EVENTS','BRAND ACTIVATIONS'];
-$('.F .tape div').innerHTML=[...tp,...tp].map(t=>'<span>'+t+' ✳</span>').join('');
+$('.F .tape div').innerHTML=[...tp,...tp].map(t=>'<span>'+t+' <svg class="ast" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></span>').join('');
 const FP=['film04','con/con03','n-djs','night001','film06','n-red','con/con04','film01','night016','n-xl','film09','inc-lasers','film12','con/con02','n-moksha','night005','film15','n-ciroc','promo007','con/con05','film08','pro-teal'];
 const sp=$('.F .fx .sp'),GAP=520;
-sp.innerHTML=FP.map((f,i)=>'<div class="card"><img src="img/'+f+'.jpg" alt=""><i></i><s>KE·'+String(i+1).padStart(3,'0')+' </s></div>').join('');
+sp.innerHTML=FP.map((f,i)=>'<div class="card"><img src="img/s/'+f+'.jpg" alt="" loading="lazy" decoding="async"><i></i><s>KE·'+String(i+1).padStart(3,'0')+' </s></div>').join('');
 const cards=$$('.card',sp).map((el,i)=>{const a=i*2.39996,r=.2+((i*7)%5)*.035;const im=$('img',el);const f=()=>el.classList.toggle('pt',im.naturalHeight>im.naturalWidth);im.complete?f():im.onload=f;const sd=i%2?1:-1;return{el,x:sd*(.23+((i*7)%3)*.03),y:Math.sin(a)*.13,r:-sd*22}});
 const fx=$('.F .fx'),ttl=$('.F .fx .ttl h2'),cnt=$('.F .fx .cnt'),bar=$('.F .fx .hud u'),g1=$('.F .fx .g1'),glass=$('.F .glass img');
 const DIST=cards.length*GAP+900;let cam=0,lt=0,run=false;
@@ -699,7 +709,7 @@ brand:['n-ciroc','night001','n-xl','night002','bn-brands','night025','bn-menu','
 const gal=$('#gal'),gg=$('.gg',gal),lb=$('.lb',gal),lbi=$('img',lb);let GL=[],gi=0,built=false;
 function gBuild(){if(built)return;built=true;const ks=Object.keys(GP),mx=Math.max(...ks.map(k=>GP[k].length));
  for(let i=0;i<mx;i++)ks.forEach(k=>{if(GP[k][i])GL.push({f:GP[k][i],k})});
- gg.innerHTML=GL.map((g,i)=>'<figure data-k="'+g.k+'" data-i="'+i+'"><img src="img/'+g.f+'.jpg" alt="" loading="lazy"><figcaption>KE·'+String(i+1).padStart(3,'0')+'</figcaption></figure>').join('');
+ gg.innerHTML=GL.map((g,i)=>'<figure data-k="'+g.k+'" data-i="'+i+'"><img src="img/s/'+g.f+'.jpg" alt="" loading="lazy" decoding="async"><figcaption>KE·'+String(i+1).padStart(3,'0')+'</figcaption></figure>').join('');
  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{root:gal,rootMargin:'0px 0px -6% 0px'});
  $$('figure',gg).forEach(f=>{o.observe(f);f.onclick=()=>lOpen(+f.dataset.i)});gCount()}
 function gVis(){return $$('figure:not(.hide)',gg).map(f=>+f.dataset.i)}
@@ -745,7 +755,7 @@ addEventListener('resize',frame);
 /* flash numbers: count + photo reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{const d=e.target;
  if(d.matches('.pol')){d.classList.toggle('in',e.isIntersecting&&e.intersectionRatio>.6);return}
- d.classList.toggle('hot',e.isIntersecting&&innerWidth<800);
+ 
  if(e.isIntersecting&&!d.dataset.done){d.dataset.done=1;const b=$('b',d),n=+b.dataset.n,u=b.dataset.u||'',t0=performance.now();
   (function st(t){const k=cl((t-t0)/1100),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=v.toLocaleString('en-US')+u;if(k<1)requestAnimationFrame(st)})(t0)}
 }),{threshold:[.6,.75]});
@@ -843,6 +853,10 @@ $$('.F .num div').forEach(d=>{d.onmouseenter=()=>d.classList.add('hot');d.onmous
  const cells=()=>$$('.F .wall:not(.k) .lg i');let lit=false;
  new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||lit)return;lit=true;const c=cells();c.forEach((x,i)=>{setTimeout(()=>x.classList.add('lit'),i*140);setTimeout(()=>x.classList.remove('lit'),i*140+650)})}),{threshold:.35}).observe($('.F .wall:not(.k) .lg'));
  $('.F .wall:not(.k) .lg').addEventListener('click',e=>{const c=e.target.closest('i');if(!c)return;c.classList.add('lit');setTimeout(()=>c.classList.remove('lit'),900)})}
+/* load on demand: layer images and background videos */
+function hyd(r){r.querySelectorAll('img[data-src]').forEach(x=>{x.src=x.dataset.src;x.removeAttribute('data-src')})}
+{const g=gOpen,e=eOpen;gOpen=function(){hyd(gal);return g.apply(this,arguments)};eOpen=function(){hyd(evp);return e.apply(this,arguments)}}
+{const vo=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const v=en.target;if(!v.getAttribute('src')){v.src=v.dataset.src;v.play().catch(()=>{})}vo.unobserve(v)}),{rootMargin:'600px 0px'});$$('video.lzv').forEach(v=>vo.observe(v))}
 /* visit counter: no cookies, no personal data; events go to /t on the live site only */
 const TK=(()=>{const h=location.hostname,on=/^https?:$/.test(location.protocol)&&h&&!/claude|localhost|127\.0\.0\.1/.test(h);let me=false;try{me=localStorage.getItem('kick_me')==='1'}catch(e){}
  const send=(e,l)=>{if(!on||me)return;try{const d=JSON.stringify({e,l:l||''});if(!(navigator.sendBeacon&&navigator.sendBeacon('/t',d)))fetch('/t',{method:'POST',body:d,keepalive:true}).catch(()=>{})}catch(x){}};
