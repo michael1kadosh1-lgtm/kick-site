@@ -731,7 +731,7 @@ v.parentNode.appendChild(s);var q=s.play();q&&q.catch(function(){})})}})(documen
 </div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
 <div class="wpl" dir="ltr"><p><span>WE PLAN.</span> <span>WE BUILD.</span><br><span>WE OPERATE.</span> <span>WE SERVE.</span></p><b>KICK - MORE THAN A BAR.</b></div>
 <div class="evt"><small>FOR EVERY EVENT</small><h3>לכל סוגי האירועים.</h3>
-<ul class="types"><li data-i="con/con03">פסטיבלים</li><li data-i="inc-lasers">מסיבות והפקות</li><li data-i="n-red">חתונות</li><li data-i="n-pour">אירועי חברה</li><li data-i="con/con06">השקות ואירועי מותג</li></ul><div class="stg"><b></b><i>KICK ✱ 01 / 05</i></div></div>
+<ul class="types"><li data-i="con/con03">פסטיבלים</li><li data-i="inc-lasers">מסיבות והפקות</li><li data-i="priv-bar">חתונות ואירועים פרטיים</li><li data-i="n-pour">אירועי חברה</li><li data-i="con/con06">השקות ואירועי מותג</li></ul><div class="stg"><b></b><i>KICK ✱ 01 / 05</i></div></div>
 <div class="mb" id="mb"><div><small>THE KICK ALCOHOL CALCULATOR</small><h3>מזל טוב, יש אירוע!<span class="l2">בואו נחשב את כמויות האלכוהול.</span></h3><p>גלו כמה אלכוהול אתם באמת צריכים, בלי ניחושים, בלי קניות מיותרות ובלי הפתעות בתקציב.</p></div><button type="button">לחישוב הכמויות ←</button></div>
 <a class="cta" href="tel:+972522752009"><span>צריכים שירותי בר ומשקאות לאירוע? דברו איתנו.</span><b>052-275-2009</b></a>
 
@@ -820,9 +820,9 @@ function fxLoop(t){const tgt=prog(fx)*DIST,dt=Math.min(.05,(t-lt)/1000||.016);lt
 function kick(){if(!run&&vis){run=true;lt=performance.now();rs();requestAnimationFrame(fxLoop)}}
 new IntersectionObserver(e=>{vis=e[0].isIntersecting;kick()}).observe(fx);addEventListener('resize',rs);
 /* gallery page */
-const GP={fest:['con/con03','inc-lasers','con/con01','night016','inc-sunset','con/con04','night019','aerial','con/con07','inc-night','night020','con/con02','inc-sunset2','promo017','con/con05','promo011','promo007','inc-crowd'],
-ppl:['film04','n-djs','film06','film01','n-red','film09','night005','film12','n-moksha','film02','inc-a6','film15','night011','film08','bn-fest','film20','night026','film05','bn-events','film13','promo022','film19','bn-crew','film03','film21','bn-bar','film11','film14','film10','film07','promo021'],
-bar:['pro-teal','n-pour','case-fridge','n-pos','promo010','promo018','promo019'],
+const GP={fest:['g-hall','con/con03','inc-lasers','con/con01','night016','inc-sunset','con/con04','night019','aerial','con/con07','inc-night','night020','con/con02','inc-sunset2','promo017','con/con05','promo011','promo007','inc-crowd'],
+ppl:['g-ohno','g-hands','film04','n-djs','film06','film01','n-red','film09','night005','film12','n-moksha','film02','inc-a6','film15','night011','film08','bn-fest','film20','night026','film05','bn-events','film13','promo022','film19','bn-crew','film03','film21','bn-bar','film11','film14','film10','film07','promo021'],
+bar:['priv-bar','priv-bottles','pro-teal','n-pour','case-fridge','n-pos','promo010','promo018','promo019'],
 brand:['n-ciroc','night001','n-xl','night002','bn-brands','night025','bn-menu','con/con06']};
 const gal=$('#gal'),gg=$('.gg',gal),lb=$('.lb',gal),lbi=$('img',lb);let GL=[],gi=0,built=false;
 function gBuild(){if(built)return;built=true;const ks=Object.keys(GP),mx=Math.max(...ks.map(k=>GP[k].length));
