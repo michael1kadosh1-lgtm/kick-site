@@ -80,6 +80,17 @@ export default async (req: Request, _context: Context) => {
     return `<section><h2>${title}</h2><ul>${body}</ul></section>`
   }
 
+  // calculator leads (newest first, last 30 days)
+  const leadStore = getStore("leads")
+  const leadKeys = (await Promise.all(days.map((d) => leadStore.list({ prefix: `lead/${d}/` })))).flatMap((l) => l.blobs.map((x) => x.key))
+  const leads = (await Promise.all(leadKeys.slice(-200).map((k) => leadStore.get(k, { type: "json" }))))
+    .filter(Boolean)
+    .sort((a: any, b: any) => (a.t < b.t ? 1 : -1)) as { t: string; phone: string; summary: string; bottles: string }[]
+  const when = (t: string) => new Intl.DateTimeFormat("he-IL", { timeZone: "Asia/Jerusalem", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(t))
+  const leadsHtml = leads.length
+    ? leads.map((l) => `<li class="ld"><span><a href="tel:${esc(l.phone)}" dir="ltr">${esc(l.phone)}</a> · <small>${esc(when(l.t))}</small><br><small>${esc(l.summary)}${l.bottles ? " · בקבוקים: " + esc(l.bottles) : ""}</small></span><a class="w" href="https://wa.me/972${esc(l.phone.slice(1))}" target="_blank" rel="noopener">וואטסאפ</a></li>`).join("")
+    : `<li class="e">עדיין לא השאירו מספר במחשבון.</li>`
+
   const max = Math.max(1, ...perDay.map((_, i) => sum(i, i + 1, "visit")))
   const chart = days
     .map((d, i) => {
@@ -105,10 +116,12 @@ li span{overflow-wrap:anywhere}li.e{color:#8a857c;font-size:14px}
 .mk code{display:block;direction:ltr;text-align:left;background:#F3EEE4;border-radius:10px;padding:10px 12px;font-size:13px;overflow-wrap:anywhere;margin:6px 0}
 button{font:inherit;background:#17161C;color:#fff;border:0;border-radius:10px;padding:10px 16px;cursor:pointer}
 .note{font-size:13px;color:#6b665e;margin-top:8px}
+li.ld{align-items:center}li.ld small{color:#6b665e;font-size:13px}li.ld a{color:#17161C;font-weight:700}li.ld a.w{background:#25D366;color:#fff;border-radius:99px;padding:6px 12px;font-size:13px;flex:none;text-decoration:none}
 </style></head><body><main>
 <h1>KICK <em>נתוני האתר</em></h1>
 <p class="s">הנתונים מתעדכנים בכל רענון של הדף. הספירה התחילה ביום שהדף הזה עלה.</p>
 <table><thead><tr><th></th><th>היום</th><th>7 ימים</th><th>30 יום</th></tr></thead><tbody>${main}</tbody></table>
+<section style="margin-top:14px"><h2>לידים מהמחשבון (${leads.length})</h2><ul>${leadsHtml}</ul></section>
 <div class="g">
 <section class="mk"><h2>קישור אישי ללקוח</h2><div class="note" style="margin:0">כתבו שם קצר, שלחו ללקוח את הקישור שנוצר, וכאן למטה תראו אם הוא נפתח.</div><input id="nm" placeholder="לדוגמה: dana-wedding" autocomplete="off"><code id="lk"></code><button id="cp" type="button">העתקת הקישור</button></section>
 ${list("קישורים אישיים שנפתחו", "tag", "עדיין לא נפתח קישור אישי.")}
