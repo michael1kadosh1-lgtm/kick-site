@@ -490,6 +490,25 @@ body.lock .F .wa{display:none}
 .F .top .sm-t,.F .top .ph{display:none}
 @media(max-width:700px){.F .top .lg-t,.F .top .pn{display:none}.F .top .sm-t{display:inline}.F .top .ph{display:block;width:17px;height:17px}.F .top a{padding:8px;display:grid;place-items:center;border-radius:50%}.F .top nav{gap:14px}.F .top nav button{font-size:14px}}
 @media(max-width:360px){.F .top nav{gap:10px}.F .top nav button{font-size:13px}}
+
+/* typography pass (Dec 18): one rhythm, one label style, English blocks left / Hebrew blocks right */
+.F{--sg:clamp(72px,11vh,132px);--px:clamp(18px,4vw,56px)}
+.F .what{padding:var(--sg) var(--px) 0}
+.F .sech.sv{padding-top:var(--sg)}
+.F .wpl{padding:var(--sg) var(--px) 0;text-align:left}.F .wpl::before{margin:0 auto clamp(18px,2.4vw,30px) 0}
+.F .evt{padding:var(--sg) var(--px) 0}
+.F .mb{margin-top:var(--sg)}
+.F .cta{margin-top:clamp(12px,1.4vw,18px)}
+.F .sech.proj{padding-top:var(--sg)}
+.F .walls{margin-top:var(--sg)}
+.F .what small,.F .evt small,.F .mb small,.F .wall>span,.F .sech.sv span,.F .ft .k{font:400 12px 'Share Tech Mono';letter-spacing:.2em;color:var(--a);margin:0 0 14px}
+.F .wall>span,.F .sech.sv span{text-align:left}
+.F .what p,.F .evt h3,.F .mb h3,.F .sech.proj h2{text-wrap:balance}
+.F .mb p,.F .sech.proj span,.F .num p,.F .sv3 p{text-wrap:pretty}
+.F .evt h3{margin-bottom:clamp(18px,2vw,28px)}
+@media(max-width:699px){.F{--sg:clamp(64px,10vh,96px)}
+ .F .ft h2{font-size:clamp(28px,8.2vw,36px)}.F .ft .in{grid-template-columns:1fr;justify-items:start}.F .ft .ring{grid-row:2;justify-self:end;margin-top:-6px}
+ .F .mb h3{font-size:clamp(28px,8vw,36px)}}
 video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls{display:none!important;-webkit-appearance:none}
 #sw{display:none}
 </style>
