@@ -601,6 +601,11 @@ img.vimg{object-fit:cover;width:100%;height:100%}
 @media(max-width:700px){.F .top .lg-t{display:inline}.F .top .sm-t{display:none}}
 @media(max-width:380px){.F .top nav{gap:8px}.F .top nav button{font-size:12.5px}}
 @media(max-width:340px){.F .top .lg-t{display:none}.F .top .sm-t{display:inline}}
+/* tighter spacing (Dec 18) */
+.F{--sg:clamp(52px,8vh,100px)}
+.F .tape{margin:26px 0}
+.F .what{padding-top:calc(var(--sg)*.55)}
+@media(max-width:699px){.F{--sg:clamp(40px,6vh,58px)}.F .tape{margin:16px 0}}
 #sw{display:none}
 </style>
 </head>
