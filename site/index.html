@@ -606,6 +606,15 @@ img.vimg{object-fit:cover;width:100%;height:100%}
 .F .tape{margin:26px 0}
 .F .what{padding-top:calc(var(--sg)*.55)}
 @media(max-width:699px){.F{--sg:clamp(40px,6vh,58px)}.F .tape{margin:16px 0}}
+/* hero title, classic (Dec 18) */
+.F .hero .hb{text-align:center;align-items:center}
+.F .hero .hb h2.cl{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,1.6vw,20px);margin:0 0 clamp(16px,1.8vw,22px);text-shadow:none;white-space:normal}
+.F .hero .hb h2.cl img{height:clamp(38px,3.6vw,56px);width:auto;filter:brightness(0) invert(1) drop-shadow(0 2px 14px rgba(0,0,0,.35))}
+.F .hero .hb h2.cl span{font:300 clamp(15px,1.25vw,20px)/1 'Heebo';letter-spacing:.42em;margin-right:-.42em;color:#fff;text-transform:uppercase}
+.F .hero .hb h2.cl span::before,.F .hero .hb h2.cl span::after{content:"";display:inline-block;width:clamp(18px,2vw,30px);height:1px;background:rgba(255,255,255,.7);vertical-align:middle;margin:0 .9em .25em}
+.F .hero .hb p{text-align:center;margin-left:auto;margin-right:auto;font-weight:300;opacity:.92;max-width:26em}
+.F .hero .hbb{margin-left:auto;margin-right:auto}
+@media(max-width:699px){.F .hero .hb{align-items:stretch}.F .hero .hb h2.cl{margin-top:clamp(10px,3vh,30px)}.F .hero .hb h2.cl span{font-size:13px;letter-spacing:.34em;margin-right:-.34em}.F .hero .hb p{font-size:14.5px}}
 #sw{display:none}
 </style>
 </head>
@@ -718,7 +727,7 @@ img.vimg{object-fit:cover;width:100%;height:100%}
 <div class="card"><video id="hv" data-src="vid/promo-hq.mp4" data-m="vid/promo-m2.mp4" data-side7="vid/promo-side-7.mp4" data-side14="vid/promo-side-14.mp4" poster="img/promo-poster.jpg" muted loop playsinline autoplay preload="auto"></video><script>(function(v){var d=innerWidth/innerHeight>=.8,src=innerWidth<700?v.dataset.m:v.dataset.src;v.src=src;v.style.order=1;var p=v.play();p&&p.catch(function(){});
 if(d){[["side7",0],["side14",2]].forEach(function(o){var s=document.createElement("video");s.className="sv";s.muted=true;s.loop=true;s.playsInline=true;s.autoplay=true;s.setAttribute("aria-hidden","true");s.style.order=o[1];s.src=v.dataset[o[0]];
 v.parentNode.appendChild(s);var q=s.play();q&&q.catch(function(){})})}})(document.getElementById("hv"))</script></div>
-<div class="hb"><h2 class="en" dir="ltr">KICK<br>MORE THAN A BAR.</h2><p>מתכננים, בונים ומפעילים ברים לפסטיבלים, הפקות, חתונות ואירועי חברה.</p><a href="#contact" class="hbb">ספרו לנו על האירוע</a></div>
+<div class="hb"><h2 class="cl" dir="ltr"><img src="img/logo-cream.svg" alt="KICK"><span>MORE THAN A BAR</span></h2><p>מתכננים, בונים ומפעילים ברים לפסטיבלים, הפקות, חתונות ואירועי חברה.</p><a href="#contact" class="hbb">ספרו לנו על האירוע</a></div>
 </div></div></section>
 
 <div class="tape"><div></div></div>
