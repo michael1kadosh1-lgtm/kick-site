@@ -598,7 +598,7 @@ body.lock .F .wa{display:none}
 
 <div class="tape"><div></div></div>
 
-<section class="what" id="what"><small>WHAT WE DO</small><p>אנחנו שומעים אתכם ואת הצרכים שלכם. מתכננים, מעצבים ומשדרגים את הבר באירוע שלכם.</p></section>
+<section class="what" id="what"><small>WHAT WE DO</small><p>אנחנו מחברים בין אנשים, אלכוהול ותרבות, ויוצרים חוויות בר עם אופי וסטייל בהתאמה אישית לרגעים שהכי חשוב לכם לחגוג.</p></section>
 
 <div class="sech sv" id="svc"><span>OUR SERVICES</span><h2 dir="ltr">FROM STRATEGY TO THE LAST POUR.</h2></div>
 <section class="sv3"><div class="trk">
@@ -757,7 +757,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{const d=e.target;
 $$('.F .num div').forEach(d=>io.observe(d));
 const io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting&&innerWidth<800)),{threshold:.6});$$('.F .svc article').forEach(a=>io2.observe(a));
 /* what we do: words light up on scroll */
-const wp=$('.F .what p'),KW=['שומעים','מתכננים','מעצבים','ומשדרגים'];
+const wp=$('.F .what p'),KW=['מחברים','אנשים','אלכוהול','ותרבות','אופי','וסטייל'];
 wp.innerHTML=wp.textContent.trim().split(/\s+/).map(w=>'<span'+(KW.includes(w.replace(/[.,]/g,''))?' class="k"':'')+'>'+w+'</span>').join(' ');
 const wsp=$$('span',wp);
 function whatUpd(){const r=wp.getBoundingClientRect();if(!r.height)return;const end=Math.max(60,r.top+scrollY+r.height*.3-innerHeight*.8),p=cl((scrollY-6)/(end-6)),n=Math.round(p*wsp.length);wsp.forEach((x,i)=>x.classList.toggle('on',i<n))}
