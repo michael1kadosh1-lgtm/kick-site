@@ -768,8 +768,8 @@ const io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('
 const wp=$('.F .what p'),KW=['מחברים','אנשים','אלכוהול','ותרבות','אופי','וסטייל'];
 wp.innerHTML=wp.textContent.trim().split(/\s+/).map(w=>'<span'+(KW.includes(w.replace(/[.,]/g,''))?' class="k"':'')+'>'+w+'</span>').join(' ');
 const wsp=$$('span',wp);
-function whatUpd(){const r=wp.getBoundingClientRect();if(!r.height)return;const p=cl((innerHeight*.95-r.top)/(innerHeight*.95-innerHeight*.4+r.height)),n=Math.round(p*wsp.length);wsp.forEach((x,i)=>x.classList.toggle('on',i<n))}
-addEventListener('scroll',whatUpd,{passive:true});addEventListener('resize',whatUpd);whatUpd();
+let wGo=false;function whatUpd(){if(wGo||scrollY<24)return;wGo=true;removeEventListener('scroll',whatUpd);wsp.forEach((x,i)=>setTimeout(()=>x.classList.add('on'),120+i*170))}
+addEventListener('scroll',whatUpd,{passive:true});whatUpd();
 /* quantity calculator. PRICES is filled from KICK's price list (null = price given on WhatsApp).
    Rules marked KICK come from MICHAEL's brief; the base numbers are estimates until he tunes them. */
 const PRICES={vodka:null,arak:null,whisky:null,tequila:null,gin:null,beer:null,wine:null,bubbly:null,mixers:null,energy:null,water:null,ice:null,cups:null};
