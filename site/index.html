@@ -558,6 +558,20 @@ img.vimg{object-fit:cover;width:100%;height:100%}
 .cpop .cw{background:#25A244}.cpop .ct{background:#0B0B0B}
 @media(max-width:700px){.cpop{top:auto;bottom:12px;left:12px;right:12px;width:auto;transform:translateY(16px)}.cpop.on{transform:none}}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* hero banner (Dec 18, his mockup) */
+.F .hero .cap{display:none}
+.F .hero .stk::after{content:"";position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.62));pointer-events:none;z-index:2}
+.F .hero .hb{position:absolute;z-index:3;right:0;bottom:0;padding:0 clamp(18px,4vw,64px) clamp(26px,6vh,64px);width:min(100%,620px);direction:rtl;text-align:right;color:#fff}
+.F .hero .hb h2{font:900 clamp(40px,5vw,78px)/1 'Heebo';letter-spacing:-.035em;margin:0 0 14px;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.F .hero .hb p{font:400 clamp(15px,1.25vw,19px)/1.45 'Heebo';margin:0 0 22px;max-width:30em;opacity:.95;text-wrap:balance}
+.F .hero .hbb{display:flex;align-items:center;justify-content:center;width:100%;max-width:420px;height:clamp(52px,6vh,60px);border-radius:999px;background:var(--a);color:#fff;font:800 clamp(16px,1.3vw,19px)/1 'Heebo';box-shadow:0 10px 30px rgba(255,59,0,.35);transition:transform .2s,filter .2s}
+.F .hero .hbb:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.F .hero .hbl{display:block;width:100%;max-width:420px;margin-top:14px;background:none;border:0;color:#fff;font:700 15px/1 'Heebo';cursor:pointer;text-align:center;opacity:.9}
+.F .hero .hbl:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:699px){.F .hero .hb{padding-bottom:calc(26px + env(safe-area-inset-bottom))}.F .hero .hb h2{font-size:clamp(38px,11.5vw,52px)}.F .hero .hbb{max-width:none}.F .hero .hbl{max-width:none}}
+@media(min-aspect-ratio:4/5){.F .hero .hb{width:calc((100% - 12px)/3);padding-left:clamp(18px,2.6vw,48px);padding-right:clamp(18px,2.6vw,48px)}.F .hero .hb h2{font-size:clamp(34px,3.7vw,72px);white-space:nowrap}.F .hero .stk::after{height:55%}}
+@media(max-width:699px){.F .hero .hb{position:absolute;inset:0;width:auto;padding:calc(64px + 22px) 20px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column}.F .hero .hb p{margin:0}.F .hero .hbb{margin-top:auto}.F .hero .hbl{margin-top:12px}.F .hero .stk::before{content:"";position:absolute;inset:0 0 auto 0;height:48%;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0));pointer-events:none;z-index:2}.F .hero .stk::after{height:24%}}
 #sw{display:none}
 </style>
 </head>
@@ -670,7 +684,7 @@ img.vimg{object-fit:cover;width:100%;height:100%}
 <div class="card"><video id="hv" data-src="vid/promo-hq.mp4" data-m="vid/promo-m2.mp4" data-side7="vid/promo-side-7.mp4" data-side14="vid/promo-side-14.mp4" poster="img/promo-poster.jpg" muted loop playsinline autoplay preload="auto"></video><script>(function(v){var d=innerWidth/innerHeight>=.8,src=innerWidth<700?v.dataset.m:v.dataset.src;v.src=src;v.style.order=1;var p=v.play();p&&p.catch(function(){});
 if(d){[["side7",0],["side14",2]].forEach(function(o){var s=document.createElement("video");s.className="sv";s.muted=true;s.loop=true;s.playsInline=true;s.autoplay=true;s.setAttribute("aria-hidden","true");s.style.order=o[1];s.src=v.dataset[o[0]];
 v.parentNode.appendChild(s);var q=s.play();q&&q.catch(function(){})})}})(document.getElementById("hv"))</script></div>
-<div class="cap"><span>MORE THAN A BAR</span><span>SCROLL ↓</span></div>
+<div class="hb"><h2>הבר שמחזיק<br>את האירוע.</h2><p>מתכננים, בונים ומפעילים ברים לפסטיבלים, הפקות, חתונות ואירועי חברה.</p><a href="#contact" class="hbb">ספרו לנו על האירוע</a><button type="button" class="hbl">האירועים שלנו <span aria-hidden="true">←</span></button></div>
 </div></div></section>
 
 <div class="tape"><div></div></div>
@@ -956,6 +970,10 @@ show('flash');
  const close=()=>{cp.classList.remove('on');cp.setAttribute('aria-hidden','true');peek=false;clearTimeout(peekT)};
  btn.setAttribute('href','#contact');btn.addEventListener('click',e=>{e.preventDefault();cp.classList.contains('on')&&!peek?close():open(false);try{TK('open','contact')}catch(_){}});
  cp.querySelector('.ccl').onclick=close;
+
+ {const hbb=document.querySelector('.F .hero .hbb'),hbl=document.querySelector('.F .hero .hbl');
+  hbb&&hbb.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(!cp.classList.contains('on')||peek)open(false);try{TK('open','contact-hero')}catch(_){}});
+  hbl&&hbl.addEventListener('click',()=>{const b=document.querySelector('.F .top nav [data-p="evp"]');b&&b.click()});}
  document.addEventListener('click',e=>{if(cp.classList.contains('on')&&!cp.contains(e.target)&&!btn.contains(e.target))close()});
  addEventListener('keydown',e=>{if(e.key==='Escape')close()});
  cp.addEventListener('pointerenter',()=>{hold=true});cp.addEventListener('pointerleave',()=>{hold=false;if(peek)peekT=setTimeout(()=>{if(peek)close()},1200)});
