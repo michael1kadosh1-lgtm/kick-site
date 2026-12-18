@@ -997,7 +997,7 @@ show('flash');
 
 /* contact chooser: opens from the top button; peeks once for ~2s, scrolling dismisses it */
 {const cp=document.getElementById('cpop'),btn=document.querySelector('.F .top a.ctb');let peekT=0,peek=false,hold=false;
- const open=(pk)=>{cp.classList.add('on');cp.setAttribute('aria-hidden','false');peek=!!pk};
+ const open=(pk)=>{cp.classList.add('on');cp.setAttribute('aria-hidden','false');peek=!!pk;sy=scrollY};
  const close=()=>{cp.classList.remove('on');cp.setAttribute('aria-hidden','true');peek=false;clearTimeout(peekT)};
  btn.setAttribute('href','#contact');btn.addEventListener('click',e=>{e.preventDefault();cp.classList.contains('on')&&!peek?close():open(false);try{TK('open','contact')}catch(_){}});
  cp.querySelector('.ccl').onclick=close;
@@ -1009,7 +1009,7 @@ show('flash');
  addEventListener('keydown',e=>{if(e.key==='Escape')close()});
  cp.addEventListener('pointerenter',()=>{hold=true});cp.addEventListener('pointerleave',()=>{hold=false;if(peek)peekT=setTimeout(()=>{if(peek)close()},1200)});
  cp.addEventListener('touchstart',()=>{peek=false;clearTimeout(peekT)},{passive:true});
- let sy=0;addEventListener('scroll',()=>{if(peek&&!hold&&Math.abs(scrollY-sy)>40)close()},{passive:true});
+ let sy=0;addEventListener('scroll',()=>{if(!cp.classList.contains('on'))return;if(peek?(!hold&&Math.abs(scrollY-sy)>40):Math.abs(scrollY-sy)>60)close()},{passive:true});
  let seen=false;try{seen=sessionStorage.getItem('kick_peek')==='1'}catch(_){}
  if(!seen)setTimeout(()=>{if(cp.classList.contains('on')||document.querySelector('.mnu.on,.gal.on,.evp.on'))return;sy=scrollY;open(true);try{sessionStorage.setItem('kick_peek','1')}catch(_){}
   peekT=setTimeout(()=>{if(peek&&!hold)close()},2000)},5000)}
