@@ -439,6 +439,12 @@ body.lock .F .wa{display:none}
 .F .evt .types li{cursor:pointer;user-select:none}
 .F .evt .types li.on{background:var(--a);border-color:var(--a);color:#fff}
 @media(max-width:699px){.F .evt .stg{aspect-ratio:4/5;border-radius:18px}}
+/* event types as one row of square tiles */
+.F .evt .types{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1vw,14px);counter-reset:ty}
+.F .evt .types li{counter-increment:ty;aspect-ratio:1;border-radius:clamp(10px,1.2vw,18px);padding:clamp(8px,1.2vw,20px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:right;font:800 clamp(12px,1.9vw,32px)/1.05 'Heebo';letter-spacing:-.02em;word-break:keep-all}
+.F .evt .types li{min-width:0;overflow-wrap:anywhere}@media(max-width:699px){.F .evt .types{gap:5px}.F .evt .types li{font-size:11.5px;padding:7px 6px;border-width:1.5px}}
+.F .evt .types li::before{content:"0" counter(ty);font:400 clamp(10px,.9vw,13px) 'Share Tech Mono';letter-spacing:.14em;color:var(--a);direction:ltr}
+.F .evt .types li.on::before,.F .evt .types li:hover::before{color:#fff}
 /* logo wall v2: cells light up */
 .F .wall:not(.k) .lg i{cursor:default;overflow:hidden}
 .F .wall:not(.k) .lg i::before{content:"";position:absolute;inset:0;background:var(--a);opacity:0;transition:opacity .35s}
@@ -830,6 +836,7 @@ const svA=$$('.F .sv3 article'),svD=$$('.F .sv3 .dots i'),svT=$('.F .sv3 .trk');
 const svIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');svIO.unobserve(e.target)}}),{threshold:.15});svA.forEach(a=>svIO.observe(a));
 const svDO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)svD.forEach((d,x)=>d.classList.toggle('on',x===svA.indexOf(e.target)))}),{root:svT,threshold:.6});svA.forEach(a=>svDO.observe(a));svD[0].classList.add('on');
 $$('.F .num div').forEach(d=>{d.onmouseenter=()=>d.classList.add('hot');d.onmouseleave=()=>d.classList.remove('hot')});
+if(matchMedia('(hover:none)').matches){const nio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('hot',e.isIntersecting)),{rootMargin:'-46% 0px -46% 0px'});$$('.F .num div').forEach(d=>{nio.observe(d);d.addEventListener('click',()=>d.classList.toggle('hot'))})}
 /* event types stage + logo wall lights */
 {const ul=$('.F .evt .types'),st=$('.F .evt .stg'),li=$$('li',ul);let k=0,auto=null,user=false;
  st.insertAdjacentHTML('afterbegin',li.map(l=>'<img src="img/'+l.dataset.i+'.jpg" alt="" loading="lazy">').join(''));const ims=$$('img',st);
